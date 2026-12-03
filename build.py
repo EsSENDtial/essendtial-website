@@ -72,7 +72,7 @@ def layout(slug, title, desc, body):
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
 </div>
 <div class="dots" aria-hidden="true">{dots}</div>
-<p class="legal">&copy; {datetime.date.today().year} Essendtial Ltd, trading as EsSENDtial. Registered in England and Wales, company number 16502225. Registered office: 11 Guinions Road, High Wycombe, England, HP13 7NT. ICO registration ZC318481.</p>
+<p class="legal">&copy; {datetime.date.today().year} Essendtial Ltd, trading as EsSENDtial. Registered in England and Wales, company number 16502225. Registered office: 11 Guinions Road, High Wycombe, England, HP13 7NT. ICO registration ZC318481. UK Register of Learning Providers <a href="https://ukrlp.education.gov.uk/search/provider/10099489">UKPRN 10099489</a>.</p>
 </div></footer>
 <script src="/assets/js/site.js" defer></script>
 </body>
@@ -121,9 +121,10 @@ PAGES['about'] = ('About us', 'Who EsSENDtial is, what we believe and how we wor
 <p>We are led by Gary Rivera, our Managing Director, who has worked in education otherwise than in school (EOTAS) for many years, and who is also our Designated Safeguarding Lead.</p>{photo('hands-on')}</div>
 <div class="prose narrow"><h2 class="mt0">How we work</h2><ul class="ticks"><li>A careful start: we get to know the young person before anything begins.</li><li>A personal plan with clear targets linked to the EHCP.</li><li>A consistent tutor matched by interests, subject knowledge and SEND experience.</li><li>Progress updates every six weeks and a full written report each term.</li><li>A planned move on to school, college, training or work.</li></ul></div></div></div></section>
 <section class="section"><div class="container"><span class="eyebrow">Our values</span><h2>What we believe.</h2><div class="grid g4 mt40">{''.join(f'<div class="card">{icon(i,c)}<h3>{t}</h3><p>{d}</p></div>' for t,d,c,i in vals)}</div></div></section>
-<section class="section white"><div class="container"><span class="eyebrow">Our standards</span><h2>Safe, checked and accountable.</h2><div class="grid g3 mt40">
+<section class="section white"><div class="container"><span class="eyebrow">Our standards</span><h2>Safe, checked and accountable.</h2><div class="grid g2 mt40">
 <div class="card outline"><h3>Safer recruitment</h3><p>Every tutor has an enhanced DBS check with children's barred list check, two references and full safeguarding training before working with a young person.</p></div>
 <div class="card outline"><h3>National standards</h3><p>Our policies follow the Department for Education's national standards for non-school alternative provision and Keeping Children Safe in Education.</p></div>
+<div class="card outline"><h3>Registered learning provider</h3><p>EsSENDtial is listed on the UK Register of Learning Providers (UKRLP), UKPRN <strong>10099489</strong>. <a href="https://ukrlp.education.gov.uk/search/provider/10099489">View our UKRLP record</a>.</p></div>
 <div class="card outline"><h3>Open policies</h3><p>Our main policies are published on this website, and commissioners can request the full set at any time. <a href="/policies">Read our policies</a>.</p></div></div></div></section>
 {cta()}''')
 # ---------------- WHAT WE OFFER ----------------
@@ -149,9 +150,10 @@ PAGES['referrals'] = ('Make a referral', 'How schools and local authorities refe
 <div class="btn-row"><a class="btn btn-primary" href="/assets/docs/essendtial-referral-form.docx">Download the referral form</a><a class="btn btn-outline" href="/assets/docs/esd-09-admissions-referral-and-induction-policy.pdf">Admissions policy (PDF)</a></div></div>
 <div><h2>What to send</h2><ul class="ticks"><li>Young person and family details, including who has parental responsibility</li><li>Education history, attendance and any exclusions</li><li>The EHCP and latest annual review, or SEN support plan</li><li>Professional reports (for example educational psychology or speech and language)</li><li>Safeguarding information and any risk assessment</li><li>Medical needs</li><li>The hours, outcomes and length of placement you want</li><li>Named contacts for safeguarding, attendance and contracts</li></ul>
 <div class="card tint-sun mt24"><h3>Urgent referrals</h3><p>Call us. Urgent placements still need every essential safeguarding, staffing and risk check, but we will work quickly with you.</p></div></div></div></div></section>
-<section class="section"><div class="container"><span class="eyebrow">Our commitments to commissioners</span><h2>What you can expect.</h2><div class="grid g3 mt40">
+<section class="section"><div class="container"><span class="eyebrow">Our commitments to commissioners</span><h2>What you can expect.</h2><div class="grid g2 mt40">
 <div class="card"><h3>Written confirmation of checks</h3><p>Before a new tutor meets your young person, we confirm their DBS, barred list and other checks in writing.</p></div>
 <div class="card"><h3>Same-day communication</h3><p>Unexplained absences reported within one hour of the start time, and safeguarding concerns shared the same working day.</p></div>
+<div class="card"><h3>Registered provider</h3><p>Listed on the UK Register of Learning Providers, UKPRN 10099489. <a href="https://ukrlp.education.gov.uk/search/provider/10099489">Check our record</a>.</p></div>
 <div class="card"><h3>Regular reporting</h3><p>Attendance at least weekly, progress updates every six weeks and a full report and review meeting each term.</p></div></div></div></section>''')
 # ---------------- FAMILIES ----------------
 faqs = [('Who decides if my child can work with EsSENDtial?', 'Your child\'s school or local authority makes the referral. If you think EsSENDtial could help, talk to your child\'s school, SENCO or EHCP coordinator. You are also welcome to contact us with questions.'),
