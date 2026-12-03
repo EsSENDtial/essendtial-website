@@ -4,7 +4,7 @@ SITE = 'https://www.essendtial.co.uk'
 EMAIL = 'hello@essendtial.co.uk'
 REF_EMAIL = 'gary.rivera@essendtial.co.uk'
 PHONE = '07946 354737'
-DSL = ('Diana Fonseca', '07711 572525', 'diana.fonseca@essendtial.co.uk')
+DSL = ('Gary Rivera', '07946 354737', 'gary.rivera@essendtial.co.uk')
 DDSL = ('Gary Rivera', '07946 354737', 'gary.rivera@essendtial.co.uk')
 NAV = [('index', 'Home'), ('about', 'About us'), ('what-we-offer', 'What we offer'), ('families', 'Families'), ('safeguarding', 'Safeguarding'), ('careers', 'Careers'), ('contact', 'Contact')]
 DOTS = ['#E8188A', '#9B3A97', '#2F6DB5', '#1CB0E6', '#35BFB5', '#7AC143', '#FBB035', '#FFDE17', '#F26A3D']
@@ -55,7 +55,7 @@ def layout(slug, title, desc, body):
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711 572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
+<div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07946354737">07946 354737</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
 <header class="site-header"><div class="container">
 <a class="brand" href="/" aria-label="EsSENDtial home"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="776" height="241"></picture></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -118,7 +118,7 @@ vals = [('Strengths first', 'We start with what a young person enjoys and is goo
 PAGES['about'] = ('About us', 'Who EsSENDtial is, what we believe and how we work with young people, families, schools and local authorities.', hero('About us', 'Every young person brings their own mix of colours.', 'Our logo is a head made of overlapping colours: many different parts making one whole person. That is how we see the young people we work with.') + f'''
 <section class="section white"><div class="container"><div class="grid g2"><div class="prose narrow">
 <h2 class="mt0">Who we are</h2><p>EsSENDtial is a Buckinghamshire alternative provision for young people with special educational needs and disabilities. We work with young people who learn best outside a mainstream classroom, many of whom have spent a long time out of education.</p>
-<p>We are led by Gary Rivera, our Managing Director, who has worked in education otherwise than in school (EOTAS) for many years, and Diana Fonseca, our Designated Safeguarding Lead.</p>{photo('hands-on')}</div>
+<p>We are led by Gary Rivera, our Managing Director, who has worked in education otherwise than in school (EOTAS) for many years, and who is also our Designated Safeguarding Lead.</p>{photo('hands-on')}</div>
 <div class="prose narrow"><h2 class="mt0">How we work</h2><ul class="ticks"><li>A careful start: we get to know the young person before anything begins.</li><li>A personal plan with clear targets linked to the EHCP.</li><li>A consistent tutor matched by interests, subject knowledge and SEND experience.</li><li>Progress updates every six weeks and a full written report each term.</li><li>A planned move on to school, college, training or work.</li></ul></div></div></div></section>
 <section class="section"><div class="container"><span class="eyebrow">Our values</span><h2>What we believe.</h2><div class="grid g4 mt40">{''.join(f'<div class="card">{icon(i,c)}<h3>{t}</h3><p>{d}</p></div>' for t,d,c,i in vals)}</div></div></section>
 <section class="section white"><div class="container"><span class="eyebrow">Our standards</span><h2>Safe, checked and accountable.</h2><div class="grid g3 mt40">
@@ -169,8 +169,7 @@ PAGES['families'] = ('For parents and carers', 'What to expect when your child w
 PAGES['safeguarding'] = ('Safeguarding', 'How EsSENDtial keeps young people safe, and who to contact if you are worried about a young person.', hero('Safeguarding', 'Keeping young people safe comes first.', 'Safeguarding is everyone\'s responsibility. If you are worried about a young person, tell us straight away. You do not need to be sure.') + f'''
 <section class="section white"><div class="container"><div class="note note-danger"><h3>If a young person is in immediate danger, call 999.</h3><p>Anyone can contact children's social care or the police directly. You do not need anyone's permission.</p></div>
 <table><tr><th>Who</th><th>When to call</th><th>Phone</th></tr>
-<tr><td><strong>{DSL[0]}</strong><br>Designated Safeguarding Lead</td><td>Any concern about a young person working with EsSENDtial</td><td><a class="tel" href="tel:07711572525">{DSL[1]}</a></td></tr>
-<tr><td><strong>{DDSL[0]}</strong><br>Deputy DSL and Managing Director</td><td>If the DSL is not available</td><td><a class="tel" href="tel:07946354737">{DDSL[1]}</a></td></tr>
+<tr><td><strong>{DSL[0]}</strong><br>Designated Safeguarding Lead and Managing Director</td><td>Any concern about a young person working with EsSENDtial</td><td><a class="tel" href="tel:07946354737">{DSL[1]}</a></td></tr>
 <tr><td><strong>Buckinghamshire First Response</strong><br>Children's social care</td><td>Monday to Thursday 9am to 5.30pm, Friday 9am to 5pm</td><td><a class="tel" href="tel:01296383962">01296 383962</a></td></tr>
 <tr><td><strong>Emergency Duty Team</strong></td><td>Out of hours, children and adults</td><td><a class="tel" href="tel:08009997677">0800 999 7677</a></td></tr>
 <tr><td><strong>Buckinghamshire LADO</strong></td><td>Concerns about an adult who works with children</td><td><a class="tel" href="tel:01296382070">01296 382070</a></td></tr>
@@ -190,7 +189,7 @@ PAGES['contact'] = ('Contact us', 'Contact EsSENDtial about referrals, careers o
 <section class="section white"><div class="container"><div class="grid g3">
 <div class="card tint-magenta"><h3>Referrals and commissioning</h3><p>{DDSL[0]}, Managing Director</p><p><a class="tel" href="tel:07946354737">{DDSL[1]}</a><br><a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a></p><p>Please send referrals by secure email only.</p></div>
 <div class="card tint-teal"><h3>General enquiries</h3><p>Families, partners and anyone else</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>We aim to reply within 2 working days.</p></div>
-<div class="card tint-sun"><h3>Safeguarding</h3><p>{DSL[0]}, Designated Safeguarding Lead</p><p><a class="tel" href="tel:07711572525">{DSL[1]}</a></p><p>In an emergency call 999.</p></div></div>
+<div class="card tint-sun"><h3>Safeguarding</h3><p>{DSL[0]}, Designated Safeguarding Lead</p><p><a class="tel" href="tel:07946354737">{DSL[1]}</a></p><p>In an emergency call 999.</p></div></div>
 <p class="mt40">Essendtial Ltd, 11 Guinions Road, High Wycombe, England, HP13 7NT. This is our registered office, not a teaching site: please contact us before visiting.</p></div></section>''')
 # ---------------- POLICIES ----------------
 docs = [('Safeguarding and Child Protection Policy', 'ESD-01', 'esd-01-safeguarding-and-child-protection-policy.pdf'), ('Behaviour, Anti-bullying and Physical Intervention Policy', 'ESD-04', 'esd-04-behaviour-anti-bullying-and-physical-intervention-policy.pdf'),
@@ -205,7 +204,7 @@ PAGES['policies'] = ('Policies', 'EsSENDtial policies and privacy notices for fa
 # ---------------- COMPLAINTS ----------------
 PAGES['complaints'] = ('Complaints', 'How to make a complaint to EsSENDtial and what happens next.', hero('Complaints', 'Tell us if something is not right.', 'Complaining is free, you can do it in any way that suits you, and nobody will lose support because of it.') + f'''
 <section class="section white"><div class="container narrow prose">
-<div class="note note-danger"><h3>Worried about a young person's safety?</h3><p>Do not wait for a complaints process. Call our DSL on <a href="tel:07711572525">07711 572525</a>, or 999 in an emergency.</p></div>
+<div class="note note-danger"><h3>Worried about a young person's safety?</h3><p>Do not wait for a complaints process. Call our DSL on <a href="tel:07946354737">07946 354737</a>, or 999 in an emergency.</p></div>
 <h2>How to complain</h2><p>Contact Gary Rivera, Managing Director, on <a href="tel:07946354737">07946 354737</a> or <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a>, or tell any member of staff. We can help you put your complaint into words, provide easy-read information or arrange an interpreter.</p>
 <table><tr><th>Stage</th><th>What happens</th><th>Timescale</th></tr><tr><td>Stage 1</td><td>We acknowledge your complaint and try to sort it out quickly</td><td>Acknowledge in 3 working days; aim to resolve in 10</td></tr>
 <tr><td>Stage 2</td><td>Formal investigation by someone not involved</td><td>Written response within 20 working days</td></tr>
