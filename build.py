@@ -1,0 +1,239 @@
+"""Generates the EsSENDtial static website. Run: python3 build.py  (writes the .html files in this folder)."""
+import os, datetime
+SITE = 'https://www.essendtial.co.uk'
+EMAIL = 'hello@essendtial.co.uk'
+REF_EMAIL = 'gary.rivera@essendtial.co.uk'
+PHONE = '07946 354737'
+DSL = ('Diana Fonseca', '07711 572525', 'diana.fonseca@essendtial.co.uk')
+DDSL = ('Gary Rivera', '07946 354737', 'gary.rivera@essendtial.co.uk')
+NAV = [('index', 'Home'), ('about', 'About us'), ('what-we-offer', 'What we offer'), ('families', 'Families'), ('safeguarding', 'Safeguarding'), ('careers', 'Careers'), ('contact', 'Contact')]
+DOTS = ['#E8188A', '#9B3A97', '#2F6DB5', '#1CB0E6', '#35BFB5', '#7AC143', '#FBB035', '#FFDE17', '#F26A3D']
+_B = [(18,14,34,'#FBB035'),(40,6,24,'#E8188A'),(46,26,22,'#9B3A97'),(30,42,20,'#2F6DB5'),(14,44,10,'#1CB0E6'),(8,30,11,'#35BFB5'),(10,14,8,'#7AC143'),(4,22,5,'#F26A3D'),(30,6,6,'#FFDE17')]
+def bubbles(cls='tr'):
+    s = ''.join(f'<span style="left:{x/78*100:.1f}%;top:{y/78*100:.1f}%;width:{d/78*100:.1f}%;height:{d/78*100:.1f}%;background:{c}"></span>' for x, y, d, c in _B)
+    return f'<div class="bubbles {cls}" aria-hidden="true">{s}</div>'
+ICONS = {
+ 'book': '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+ 'heart': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+ 'route': '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+ 'home': '<path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ 'shield': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ 'users': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ 'star': '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+ 'chat': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+}
+PHOTOS = {'library': 'A young person wearing headphones reads in an armchair by a library window, facing away',
+          'hands-on': 'A young person and a tutor build a small wooden house frame together, hands only',
+          'maths': 'Hands move coloured counters under a 4 plus 3 sum on a whiteboard'}
+def photo(name, cls='photo'):
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'img', 'photos')
+    if not os.path.exists(os.path.join(base, name + '.jpg')): return ''
+    return (f'<figure class="{cls}">{bubbles("ph")}<picture><source srcset="/assets/img/photos/{name}.webp" type="image/webp">'
+            f'<img src="/assets/img/photos/{name}.jpg" alt="{PHOTOS[name]}" width="1600" height="1067" decoding="async" loading="lazy"></picture></figure>')
+def icon(name, bg): return f'<div class="icon bg-{bg}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></div>'
+
+def layout(slug, title, desc, body):
+    nav = ''.join(f'<li><a href="/{"" if s=="index" else s}"{" aria-current=page" if s==slug else ""}>{t}</a></li>' for s, t in NAV)
+    dots = ''.join(f'<span style="background:{c}"></span>' for c in DOTS)
+    full_title = 'EsSENDtial | Alternative provision in Buckinghamshire' if slug == 'index' else f'{title} | EsSENDtial'
+    url = SITE + ('/' if slug == 'index' else '/' + slug)
+    return f'''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{full_title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/img/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="preload" href="/assets/fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711 572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
+<header class="site-header"><div class="container">
+<a class="brand" href="/" aria-label="EsSENDtial home"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="776" height="241"></picture></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li><a class="btn btn-primary" href="/referrals">Make a referral</a></li></ul></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community across Buckinghamshire.</p></div>
+<div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
+<div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
+</div>
+<div class="dots" aria-hidden="true">{dots}</div>
+<p class="legal">&copy; {datetime.date.today().year} Essendtial Ltd, trading as EsSENDtial. Registered in England and Wales, company number 16502225. Registered office: 11 Guinions Road, High Wycombe, England, HP13 7NT. ICO registration ZC318481.</p>
+</div></footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
+'''
+
+def hero(eyebrow, h1, lead, extra='', cls='sm'):
+    return f'<section class="page-hero">{bubbles(cls)}<div class="container"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p class="lead">{lead}</p>{extra}</div></section>'
+
+def cta(badge='Accepting referrals', h='Talk to us about a young person.', p='Whether you are a school or a local authority, we will help you work out if we are the right fit.'):
+    return f'''<section class="section"><div class="container"><div class="cta">{bubbles('tr')}<div class="inner"><span class="badge badge-green">{badge}</span><h2 class="mt24">{h}</h2><p>{p}</p><div class="btn-row"><a class="btn btn-primary" href="/referrals">Make a referral</a><a class="btn btn-light" href="/contact">Ask a question</a></div></div></div></div></section>'''
+
+PAGES = {}
+# ---------------- HOME ----------------
+steps = [('Referral', 'A school or local authority gets in touch and sends us the referral information.', 'magenta'), ('Getting to know you', 'We meet the young person and the people who know them best.', 'blue'),
+         ('A personal plan', 'Together we agree goals, a timetable and the right tutor.', 'teal'), ('Review and celebrate', 'Progress updates every six weeks and a full report each term.', 'sun')]
+PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provision and mentoring for young people aged 6 to 25 with SEND, at home and in the community across Buckinghamshire.', f'''
+<section class="hero"><div class="container hero-grid"><div>
+<span class="eyebrow">Alternative provision</span><h1>Learning that fits the young person.</h1>
+<p class="lead">EsSENDtial provides personalised education and mentoring for young people with special educational needs and disabilities (SEND) who learn best outside a mainstream classroom.</p>
+<div class="btn-row"><a class="btn btn-primary" href="/referrals">Make a referral</a><a class="btn btn-outline" href="/about">How we work</a></div></div>
+{photo('library','photo hero-photo') or ('<div class="hero-visual">' + bubbles('') + '</div>')}</div></section>
+<section class="section white"><div class="container"><span class="eyebrow">What we offer</span><h2>Education and mentoring, side by side.</h2>
+<div class="grid g3 mt40">
+<div class="card tint-magenta">{icon('book','magenta')}<h3>Education</h3><p>Personalised one-to-one teaching built around each young person's interests and EHCP outcomes, with English and maths at its heart.</p></div>
+<div class="card tint-teal">{icon('heart','teal')}<h3>Mentoring</h3><p>A consistent, trusted adult who helps rebuild confidence, routines and relationships, at a pace that feels safe.</p></div>
+<div class="card tint-sun">{icon('route','sun')}<h3>Next steps</h3><p>Planning together for what comes next, whether that is returning to school, college, training or work.</p></div>
+</div><p class="mt40"><a href="/what-we-offer">See everything we offer</a></p></div></section>
+<section class="section"><div class="container"><span class="eyebrow">How it works</span><h2>Four simple steps.</h2>
+<div class="grid g4 mt40">{''.join(f'<div><div class="num bg-{c}">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d,c) in enumerate(steps))}</div></div></section>
+<section class="section white"><div class="container"><div class="grid g2" style="align-items:center">
+<div><span class="eyebrow">Who we work with</span><h2>Young people aged 6 to 25.</h2><p>Many of the young people we work with have an Education, Health and Care Plan (EHCP). Some are anxious about school, some are autistic, and some have social, emotional or mental health needs. Every one of them has strengths to build on.</p>
+<ul class="ticks"><li>One-to-one sessions at home, in community settings and online</li><li>Usually around 16 hours a week, agreed with the commissioner</li><li>Commissioned by Buckinghamshire Council and schools</li></ul></div>
+<div class="grid g2">
+<div class="card outline"><h4>For local authorities</h4><p>Education otherwise than in school (EOTAS) packages for young people with an EHCP.</p></div>
+<div class="card outline"><h4>For schools</h4><p>Part-time alternative provision while the young person stays on your roll.</p></div>
+<div class="card outline"><h4>For families</h4><p>Clear, regular updates and a named tutor you get to know.</p></div>
+<div class="card outline"><h4>For young people</h4><p>Learning that starts with what you enjoy and are good at.</p></div></div></div></div></section>
+{cta()}''')
+# ---------------- ABOUT ----------------
+vals = [('Strengths first', 'We start with what a young person enjoys and is good at, and build learning from there.', 'magenta', 'star'), ('Small and consistent', 'The same trusted adults, week after week.', 'blue', 'users'),
+        ('Learning everywhere', 'At home, in the community, in workshops and outdoors.', 'teal', 'home'), ('Open with families', 'Clear, regular updates for everyone involved.', 'sun', 'chat')]
+PAGES['about'] = ('About us', 'Who EsSENDtial is, what we believe and how we work with young people, families, schools and local authorities.', hero('About us', 'Every young person brings their own mix of colours.', 'Our logo is a head made of overlapping colours: many different parts making one whole person. That is how we see the young people we work with.') + f'''
+<section class="section white"><div class="container"><div class="grid g2"><div class="prose narrow">
+<h2 class="mt0">Who we are</h2><p>EsSENDtial is a Buckinghamshire alternative provision for young people with special educational needs and disabilities. We work with young people who learn best outside a mainstream classroom, many of whom have spent a long time out of education.</p>
+<p>We are led by Gary Rivera, our Managing Director, who has worked in education otherwise than in school (EOTAS) for many years, and Diana Fonseca, our Designated Safeguarding Lead.</p>{photo('hands-on')}</div>
+<div class="prose narrow"><h2 class="mt0">How we work</h2><ul class="ticks"><li>A careful start: we get to know the young person before anything begins.</li><li>A personal plan with clear targets linked to the EHCP.</li><li>A consistent tutor matched by interests, subject knowledge and SEND experience.</li><li>Progress updates every six weeks and a full written report each term.</li><li>A planned move on to school, college, training or work.</li></ul></div></div></div></section>
+<section class="section"><div class="container"><span class="eyebrow">Our values</span><h2>What we believe.</h2><div class="grid g4 mt40">{''.join(f'<div class="card">{icon(i,c)}<h3>{t}</h3><p>{d}</p></div>' for t,d,c,i in vals)}</div></div></section>
+<section class="section white"><div class="container"><span class="eyebrow">Our standards</span><h2>Safe, checked and accountable.</h2><div class="grid g3 mt40">
+<div class="card outline"><h3>Safer recruitment</h3><p>Every tutor has an enhanced DBS check with children's barred list check, two references and full safeguarding training before working with a young person.</p></div>
+<div class="card outline"><h3>National standards</h3><p>Our policies follow the Department for Education's national standards for non-school alternative provision and Keeping Children Safe in Education.</p></div>
+<div class="card outline"><h3>Open policies</h3><p>Our main policies are published on this website, and commissioners can request the full set at any time. <a href="/policies">Read our policies</a>.</p></div></div></div></section>
+{cta()}''')
+# ---------------- WHAT WE OFFER ----------------
+PAGES['what-we-offer'] = ('What we offer', 'Personalised one-to-one education, mentoring and transition support for young people aged 6 to 25 with SEND.', hero('What we offer', 'Personalised from the first session.', 'Every programme is built around the young person: their interests, their EHCP outcomes and the next step they are working towards.') + f'''
+<section class="section white"><div class="container">{photo('maths','photo wide')}<div class="grid g3">
+<div class="card tint-magenta">{icon('book','magenta')}<h3>Education</h3><ul class="ticks"><li>English, maths and digital skills</li><li>Subjects and projects based on interests</li><li>Qualifications where they suit the young person, through approved exam centres</li></ul></div>
+<div class="card tint-teal">{icon('heart','teal')}<h3>Mentoring</h3><ul class="ticks teal"><li>Rebuilding confidence and routines</li><li>Communication and social skills</li><li>Independence and preparing for adulthood</li></ul></div>
+<div class="card tint-blue">{icon('route','blue')}<h3>Next steps</h3><ul class="ticks blue"><li>Return to school or a new setting</li><li>College, training or work</li><li>A shared transition plan and final report</li></ul></div></div></div></section>
+<section class="section"><div class="container"><div class="grid g2"><div>
+<span class="eyebrow">Practical details</span><h2>How provision is arranged.</h2>
+<table><tr><th scope="row" style="width:38%">Ages</th><td>6 to 25</td></tr><tr><th scope="row">Where</th><td>The young person's home, community settings (libraries, workshops, outdoors) and online</td></tr>
+<tr><th scope="row">Hours</th><td>Usually around 16 hours a week, and never more than 18</td></tr><tr><th scope="row">Staffing</th><td>One-to-one, with a consistent tutor</td></tr>
+<tr><th scope="row">Reporting</th><td>Session records, six-weekly progress updates and a termly written report and review</td></tr><tr><th scope="row">Area</th><td>Buckinghamshire, with other local authorities by arrangement</td></tr></table></div>
+<div><span class="eyebrow">Two ways to commission</span><h2>EOTAS or school-commissioned.</h2>
+<div class="card outline"><h3>Education otherwise than in school (EOTAS)</h3><p>The local authority arranges provision under the young person's EHCP. We work directly with the council's SEND team, who remain responsible for the young person's education.</p></div>
+<div class="card outline mt24"><h3>School-commissioned</h3><p>A school places the young person with us part-time. They stay on the school roll and the school keeps responsibility for attendance and safeguarding, with us reporting to you the same day.</p></div></div></div></div></section>
+{cta()}''')
+# ---------------- REFERRALS ----------------
+PAGES['referrals'] = ('Make a referral', 'How schools and local authorities refer a young person to EsSENDtial, what to send and what happens next.', hero('For schools and local authorities', 'Make a referral.', 'We accept referrals from local authorities and schools. We look at every referral individually and only say yes when we can meet the young person\'s needs safely.') + f'''
+<section class="section white"><div class="container"><div class="grid g2"><div>
+<h2>How to refer</h2><ol class="prose" style="padding-left:22px"><li>Download and complete our <a href="/assets/docs/essendtial-referral-form.docx">referral form (Word)</a>.</li><li>Send it with the EHCP and recent reports by <strong>secure email</strong> to <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a>.</li><li>We acknowledge your referral within <strong>3 working days</strong>.</li><li>We meet the young person and family where appropriate, and decide within <strong>15 working days</strong> of a complete referral.</li><li>If we can help, we send a proposal and agree a Placement Agreement before anything starts.</li></ol>
+<div class="note note-info"><h3>Please do not send referrals by ordinary email</h3><p>Referrals contain sensitive information. Use your organisation's secure email system. If you are not sure, call us first on <a href="tel:07946354737">07946 354737</a>.</p></div>
+<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/essendtial-referral-form.docx">Download the referral form</a><a class="btn btn-outline" href="/assets/docs/esd-09-admissions-referral-and-induction-policy.pdf">Admissions policy (PDF)</a></div></div>
+<div><h2>What to send</h2><ul class="ticks"><li>Young person and family details, including who has parental responsibility</li><li>Education history, attendance and any exclusions</li><li>The EHCP and latest annual review, or SEN support plan</li><li>Professional reports (for example educational psychology or speech and language)</li><li>Safeguarding information and any risk assessment</li><li>Medical needs</li><li>The hours, outcomes and length of placement you want</li><li>Named contacts for safeguarding, attendance and contracts</li></ul>
+<div class="card tint-sun mt24"><h3>Urgent referrals</h3><p>Call us. Urgent placements still need every essential safeguarding, staffing and risk check, but we will work quickly with you.</p></div></div></div></div></section>
+<section class="section"><div class="container"><span class="eyebrow">Our commitments to commissioners</span><h2>What you can expect.</h2><div class="grid g3 mt40">
+<div class="card"><h3>Written confirmation of checks</h3><p>Before a new tutor meets your young person, we confirm their DBS, barred list and other checks in writing.</p></div>
+<div class="card"><h3>Same-day communication</h3><p>Unexplained absences reported within one hour of the start time, and safeguarding concerns shared the same working day.</p></div>
+<div class="card"><h3>Regular reporting</h3><p>Attendance at least weekly, progress updates every six weeks and a full report and review meeting each term.</p></div></div></div></section>''')
+# ---------------- FAMILIES ----------------
+faqs = [('Who decides if my child can work with EsSENDtial?', 'Your child\'s school or local authority makes the referral. If you think EsSENDtial could help, talk to your child\'s school, SENCO or EHCP coordinator. You are also welcome to contact us with questions.'),
+        ('Where do sessions happen?', 'At home, in community settings such as libraries or workshops, or online. We agree the place with you and complete a safety check before the first session. An adult needs to be at home during home sessions for young people under 18.'),
+        ('How many hours will my child have?', 'Most young people have around 16 hours a week, agreed with the school or council. We build up gradually if that helps your child settle.'),
+        ('Who will work with my child?', 'A consistent tutor matched to your child\'s interests and needs. Every tutor has an enhanced DBS check, references and safeguarding training, and carries an EsSENDtial ID badge.'),
+        ('How will I know how things are going?', 'Your tutor will talk with you regularly. You will receive a progress update every six weeks and a full written report each term, with a review meeting.'),
+        ('What if I am not happy?', 'Please tell us. Most things can be sorted quickly. Our complaints policy explains every step, including an independent review.')]
+PAGES['families'] = ('For parents and carers', 'What to expect when your child works with EsSENDtial: sessions, tutors, safety and communication.', hero('For parents and carers', 'What to expect.', 'We know that finding the right support can be a long road. We will take time to get to know your child and keep you involved at every step.') + f'''
+<section class="section white"><div class="container"><div class="grid g4">{''.join(f'<div><div class="num bg-{c}">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d,c) in enumerate([('We meet you','We visit you and your child to listen and get to know them.','magenta'),('We plan together','We agree goals, timetable and the right tutor with you and the school or council.','blue'),('Sessions begin','Your child meets their tutor and we settle in at their pace.','teal'),('We keep in touch','Regular updates, six-weekly progress notes and termly reports.','sun')]))}</div></div></section>
+<section class="section"><div class="container narrow"><h2>Questions families ask</h2>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)}
+<p class="mt24">Read our <a href="/assets/docs/esd-n02-privacy-notice-for-parents-and-carers.pdf">privacy notice for parents and carers</a> and the <a href="/assets/docs/esd-n01-privacy-notice-for-learners-easy-read.pdf">easy-read notice for young people</a>.</p></div></section>
+{cta('Questions welcome', 'Not sure if we could help?', 'Get in touch and we will talk it through with you, or point you to the right people.')}''')
+# ---------------- SAFEGUARDING ----------------
+PAGES['safeguarding'] = ('Safeguarding', 'How EsSENDtial keeps young people safe, and who to contact if you are worried about a young person.', hero('Safeguarding', 'Keeping young people safe comes first.', 'Safeguarding is everyone\'s responsibility. If you are worried about a young person, tell us straight away. You do not need to be sure.') + f'''
+<section class="section white"><div class="container"><div class="note note-danger"><h3>If a young person is in immediate danger, call 999.</h3><p>Anyone can contact children's social care or the police directly. You do not need anyone's permission.</p></div>
+<table><tr><th>Who</th><th>When to call</th><th>Phone</th></tr>
+<tr><td><strong>{DSL[0]}</strong><br>Designated Safeguarding Lead</td><td>Any concern about a young person working with EsSENDtial</td><td><a class="tel" href="tel:07711572525">{DSL[1]}</a></td></tr>
+<tr><td><strong>{DDSL[0]}</strong><br>Deputy DSL and Managing Director</td><td>If the DSL is not available</td><td><a class="tel" href="tel:07946354737">{DDSL[1]}</a></td></tr>
+<tr><td><strong>Buckinghamshire First Response</strong><br>Children's social care</td><td>Monday to Thursday 9am to 5.30pm, Friday 9am to 5pm</td><td><a class="tel" href="tel:01296383962">01296 383962</a></td></tr>
+<tr><td><strong>Emergency Duty Team</strong></td><td>Out of hours, children and adults</td><td><a class="tel" href="tel:08009997677">0800 999 7677</a></td></tr>
+<tr><td><strong>Buckinghamshire LADO</strong></td><td>Concerns about an adult who works with children</td><td><a class="tel" href="tel:01296382070">01296 382070</a></td></tr>
+<tr><td><strong>Childline</strong></td><td>For children and young people</td><td><a class="tel" href="tel:08001111">0800 1111</a></td></tr></table>
+<div class="grid g3 mt40"><div class="card outline"><h3>Checked staff</h3><p>Enhanced DBS with barred list checks, references and identity checks before anyone works with a young person.</p></div>
+<div class="card outline"><h3>Trained staff</h3><p>Safeguarding training at induction and every year, with every tutor reading Keeping Children Safe in Education Part One.</p></div>
+<div class="card outline"><h3>Safe sessions</h3><p>Risk assessments for every home and venue, check-in and check-out for every lone session, and ID badges.</p></div></div>
+<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/esd-01-safeguarding-and-child-protection-policy.pdf">Safeguarding policy (PDF)</a><a class="btn btn-outline" href="/assets/docs/safeguarding-poster-a4.pdf">Safeguarding poster (PDF)</a></div></div></section>''')
+# ---------------- CAREERS ----------------
+PAGES['careers'] = ('Careers', 'Join EsSENDtial as a tutor or specialist support worker and help young people with SEND learn in a way that fits them.', hero('Careers', 'Tutors who make learning feel possible.', 'We are looking for kind, patient and skilled people to work one-to-one with young people with SEND across Buckinghamshire. Employed and self-employed roles.') + f'''
+<section class="section white"><div class="container"><div class="grid g2"><div><h2>Who we are looking for</h2><ul class="ticks"><li>Experience of teaching, tutoring, mentoring or supporting young people with SEND</li><li>Subject knowledge, especially English, maths or a practical or creative subject</li><li>Calm, reliable and good at building trust</li><li>A full driving licence is helpful, as sessions take place across Buckinghamshire</li></ul></div>
+<div><h2>What we offer</h2><ul class="ticks teal"><li>Full induction, safeguarding and first aid training</li><li>Regular supervision and support from experienced EOTAS practitioners</li><li>Flexible hours around a learner timetable</li><li>The chance to make a real difference to one young person at a time</li></ul></div></div>
+<div class="card tint-magenta mt40"><h3>How to apply</h3><p>Email <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a> to ask for an application form. We do not accept CVs alone, because we need a full employment history.</p>
+<p><strong>Our commitment to safeguarding:</strong> EsSENDtial is committed to safeguarding and promoting the welfare of children and young people. All posts are subject to safer recruitment checks, including an enhanced DBS check with children's barred list check, two references, identity and right to work checks, and online searches for shortlisted candidates. Roles working with children are exempt from the Rehabilitation of Offenders Act 1974. Read our <a href="/assets/docs/esd-n03-privacy-notice-for-staff-and-applicants.pdf">privacy notice for applicants</a>.</p></div></div></section>''')
+# ---------------- CONTACT ----------------
+PAGES['contact'] = ('Contact us', 'Contact EsSENDtial about referrals, careers or general questions.', hero('Contact', 'Get in touch.', 'We are happy to talk through a referral, answer questions from families, or tell you more about working with us.') + f'''
+<section class="section white"><div class="container"><div class="grid g3">
+<div class="card tint-magenta"><h3>Referrals and commissioning</h3><p>{DDSL[0]}, Managing Director</p><p><a class="tel" href="tel:07946354737">{DDSL[1]}</a><br><a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a></p><p>Please send referrals by secure email only.</p></div>
+<div class="card tint-teal"><h3>General enquiries</h3><p>Families, partners and anyone else</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>We aim to reply within 2 working days.</p></div>
+<div class="card tint-sun"><h3>Safeguarding</h3><p>{DSL[0]}, Designated Safeguarding Lead</p><p><a class="tel" href="tel:07711572525">{DSL[1]}</a></p><p>In an emergency call 999.</p></div></div>
+<p class="mt40">Essendtial Ltd, 11 Guinions Road, High Wycombe, England, HP13 7NT. This is our registered office, not a teaching site: please contact us before visiting.</p></div></section>''')
+# ---------------- POLICIES ----------------
+docs = [('Safeguarding and Child Protection Policy', 'ESD-01', 'esd-01-safeguarding-and-child-protection-policy.pdf'), ('Behaviour, Anti-bullying and Physical Intervention Policy', 'ESD-04', 'esd-04-behaviour-anti-bullying-and-physical-intervention-policy.pdf'),
+        ('Admissions, Referral and Induction Policy', 'ESD-09', 'esd-09-admissions-referral-and-induction-policy.pdf'), ('Curriculum, Teaching and Assessment Policy', 'ESD-10', 'esd-10-curriculum-teaching-and-assessment-policy.pdf'),
+        ('Equality, Diversity and Inclusion Policy', 'ESD-12', 'esd-12-equality-diversity-and-inclusion-policy.pdf'), ('Complaints Policy', 'ESD-13', 'esd-13-complaints-policy.pdf'),
+        ('Data Protection and Information Security Policy', 'ESD-14', 'esd-14-data-protection-and-information-security-policy.pdf')]
+notices = [('Privacy notice for young people (easy read)', 'ESD-N01', 'esd-n01-privacy-notice-for-learners-easy-read.pdf'), ('Privacy notice for parents and carers', 'ESD-N02', 'esd-n02-privacy-notice-for-parents-and-carers.pdf'), ('Privacy notice for staff and applicants', 'ESD-N03', 'esd-n03-privacy-notice-for-staff-and-applicants.pdf')]
+dl = lambda L: '<ul class="doc-list">' + ''.join(f'<li><a href="/assets/docs/{f}"><strong>{t}</strong><span class="meta">{r} · PDF</span></a></li>' for t, r, f in L) + '</ul>'
+PAGES['policies'] = ('Policies', 'EsSENDtial policies and privacy notices for families, schools and local authorities.', hero('Policies', 'Our policies.', 'These are our main policies for families and commissioners. Schools and local authorities can request our full policy set, insurance certificates and staff check confirmations at any time.') + f'''
+<section class="section white"><div class="container narrow"><h2>Policies</h2>{dl(docs)}<h2 class="mt40">Privacy notices</h2>{dl(notices)}
+<p class="mt24">If you need a policy in another format, such as easy read or large print, please <a href="/contact">contact us</a>.</p></div></section>''')
+# ---------------- COMPLAINTS ----------------
+PAGES['complaints'] = ('Complaints', 'How to make a complaint to EsSENDtial and what happens next.', hero('Complaints', 'Tell us if something is not right.', 'Complaining is free, you can do it in any way that suits you, and nobody will lose support because of it.') + f'''
+<section class="section white"><div class="container narrow prose">
+<div class="note note-danger"><h3>Worried about a young person's safety?</h3><p>Do not wait for a complaints process. Call our DSL on <a href="tel:07711572525">07711 572525</a>, or 999 in an emergency.</p></div>
+<h2>How to complain</h2><p>Contact Gary Rivera, Managing Director, on <a href="tel:07946354737">07946 354737</a> or <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a>, or tell any member of staff. We can help you put your complaint into words, provide easy-read information or arrange an interpreter.</p>
+<table><tr><th>Stage</th><th>What happens</th><th>Timescale</th></tr><tr><td>Stage 1</td><td>We acknowledge your complaint and try to sort it out quickly</td><td>Acknowledge in 3 working days; aim to resolve in 10</td></tr>
+<tr><td>Stage 2</td><td>Formal investigation by someone not involved</td><td>Written response within 20 working days</td></tr>
+<tr><td>Stage 3</td><td>Independent review by Dominic Taylor, our independent person (<a href="tel:07921073430">07921 073430</a>)</td><td>Ask within 10 working days; response within 20</td></tr></table>
+<p class="mt24">You can also complain to your child's school or to Buckinghamshire Council. Read the full <a href="/assets/docs/esd-13-complaints-policy.pdf">complaints policy (PDF)</a>.</p></div></section>''')
+# ---------------- PRIVACY ----------------
+PAGES['privacy'] = ('Privacy', 'How the EsSENDtial website handles personal information. No cookies, no tracking.', hero('Privacy', 'Website privacy.', 'This page explains how this website handles information. Our full privacy notices explain how we use information about young people, families and staff.') + f'''
+<section class="section white"><div class="container narrow prose">
+<h2>Who we are</h2><p>Essendtial Ltd, trading as EsSENDtial (company number 16502225), registered office 11 Guinions Road, High Wycombe, England, HP13 7NT. Registered with the Information Commissioner's Office, reference ZC318481. Data protection lead: Gary Rivera, <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a>.</p>
+<h2>Cookies and tracking</h2><p>This website does not use cookies, analytics or tracking, and it does not load fonts or scripts from other companies. That is why you have not been asked to accept cookies.</p>
+<h2>Hosting</h2><p>The website is hosted by Vercel Inc. Like all web hosts, Vercel's servers briefly process technical information such as your IP address so that pages can be delivered and the service protected from attack. We do not use this information to identify you.</p>
+<h2>When you contact us</h2><p>If you email or phone us, we use your details only to reply and, where relevant, to handle a referral, job application or complaint, as explained in our privacy notices.</p>
+<h2>Full privacy notices</h2><ul><li><a href="/assets/docs/esd-n01-privacy-notice-for-learners-easy-read.pdf">Young people (easy read)</a></li><li><a href="/assets/docs/esd-n02-privacy-notice-for-parents-and-carers.pdf">Parents and carers</a></li><li><a href="/assets/docs/esd-n03-privacy-notice-for-staff-and-applicants.pdf">Staff and job applicants</a></li></ul>
+<h2>Your rights and complaints</h2><p>You can ask to see, correct or delete your information. Contact us as above. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p></div></section>''')
+# ---------------- ACCESSIBILITY ----------------
+PAGES['accessibility'] = ('Accessibility', 'Accessibility statement for the EsSENDtial website.', hero('Accessibility', 'Accessibility statement.', 'We want everyone to be able to use this website, including people who use screen readers, keyboard navigation or magnification.') + f'''
+<section class="section white"><div class="container narrow prose">
+<h2>How we have made this website accessible</h2><ul><li>Body text uses Atkinson Hyperlegible, a typeface designed for low-vision readers</li><li>Colour combinations meet WCAG 2.2 AA contrast</li><li>Every page can be used with a keyboard, with a visible focus outline and a "skip to main content" link</li><li>Pages work at 400% zoom and on small screens</li><li>Animations are turned off if you have asked your device to reduce motion</li></ul>
+<h2>Known issues</h2><p>Some downloadable documents are PDF or Word files that may not be fully accessible to screen readers. If you need a document in another format, such as easy read, large print or plain text, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we will send it within 5 working days.</p>
+<h2>Tell us about a problem</h2><p>If you find something on this website hard to use, please email <a href="mailto:{EMAIL}">{EMAIL}</a>. We aim to WCAG 2.2 level AA. This statement was prepared in December 2026.</p></div></section>''')
+# ---------------- 404 ----------------
+PAGES['404'] = ('Page not found', 'Page not found.', hero('Error 404', 'Sorry, we can\'t find that page.', 'It may have moved. Try the menu above, or go back to the <a href="/">home page</a>.'))
+
+if __name__ == '__main__':
+    here = os.path.dirname(os.path.abspath(__file__))
+    for slug, (title, desc, body) in PAGES.items():
+        open(os.path.join(here, f'{slug}.html'), 'w').write(layout(slug, title, desc, body))
+    urls = [s for s in PAGES if s != '404']
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{"/" if s=="index" else "/"+s}</loc></url>\n' for s in urls) + '</urlset>\n'
+    open(os.path.join(here, 'sitemap.xml'), 'w').write(sm)
+    print('built', len(PAGES), 'pages')
