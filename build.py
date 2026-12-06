@@ -105,7 +105,7 @@ PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provisio
 <div class="grid g4 mt40">{''.join(f'<div><div class="num bg-{c}">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d,c) in enumerate(steps))}</div></div></section>
 <section class="section white"><div class="container"><div class="grid g2" style="align-items:center">
 <div><span class="eyebrow">Who we work with</span><h2>Young people aged 6 to 25.</h2><p>Many of the young people we work with have an Education, Health and Care Plan (EHCP). Some are anxious about school, some are autistic, and some have social, emotional or mental health needs. Every one of them has strengths to build on.</p>
-<ul class="ticks"><li>One-to-one sessions at home, in community settings and online</li><li>Usually around 16 hours a week, agreed with the commissioner</li><li>Commissioned by Buckinghamshire Council and schools</li></ul></div>
+<ul class="ticks"><li>One-to-one sessions at home, in community settings and online</li><li>12 to 18 hours per week, agreed with the commissioner</li><li>Commissioned by Buckinghamshire Council and schools</li></ul></div>
 <div class="grid g2">
 <div class="card outline"><h4>For local authorities</h4><p>Education otherwise than in school (EOTAS) packages for young people with an EHCP.</p></div>
 <div class="card outline"><h4>For schools</h4><p>Part-time alternative provision while the young person stays on your roll.</p></div>
