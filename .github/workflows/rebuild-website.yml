@@ -1,0 +1,29 @@
+name: Rebuild website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'build.py'
+      - '.github/workflows/rebuild-website.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild website
+        run: python3 build.py
+      - name: Save generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild website pages"
+            git push
+          fi
