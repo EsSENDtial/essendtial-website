@@ -55,7 +55,7 @@ def layout(slug, title, desc, body):
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07946354737">07946 354737</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
+<div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
 <header class="site-header"><div class="container">
 <a class="brand" href="/" aria-label="EsSENDtial home"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="776" height="241"></picture></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
