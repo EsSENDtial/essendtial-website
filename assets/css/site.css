@@ -39,7 +39,7 @@ p{margin:0 0 1em}.lead{font-size:20px;color:var(--grey-700);max-width:640px}
 .nav a:hover,.nav a[aria-current=page]{background:var(--magenta-50);color:var(--magenta-700)}
 .nav .btn{margin-left:8px}
 .menu-toggle{display:none;font:600 15px var(--display);background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
-@media (max-width:980px){.menu-toggle{display:block}.nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--grey-200);padding:12px var(--gutter) 20px}
+@media (max-width:1150px){.menu-toggle{display:block}.nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--grey-200);padding:12px var(--gutter) 20px}
  .nav.open{display:block}.nav ul{flex-direction:column;align-items:stretch}.nav a{display:block}.nav .btn{margin:8px 0 0;text-align:center}}
 /* buttons */
 .btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none;border-radius:999px;padding:14px 26px;border:2px solid transparent;transition:transform .2s,background .2s}
@@ -124,3 +124,30 @@ summary{font-family:var(--display);font-weight:600;cursor:pointer}details[open] 
 .hero-photo{margin:0;justify-self:center;width:100%;max-width:560px}
 .photo.wide{margin:0 0 48px}.photo.wide img{aspect-ratio:21/9}
 @media (max-width:700px){.photo .bubbles.ph{width:120px;height:120px;right:-20px;top:-26px}}
+
+/* Keep the expanded menu on one line, with all items reachable on short screens. */
+.nav a{white-space:nowrap}
+@media(max-width:1150px){
+ .nav.open{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto}
+ .nav a{white-space:normal}
+}
+.partners-hero h1{max-width:20ch;text-wrap:balance;margin-bottom:0}
+.partners-body{padding-top:clamp(44px,5vw,72px);padding-bottom:clamp(48px,6vw,80px)}
+.partners-body:last-child{margin-bottom:calc(0px - var(--section))}
+.partners-body img{width:min(100%,26rem);margin-bottom:2rem}
+.partners-body .btn{text-align:center}
+.pathways{border-top:1px solid var(--grey-200);margin:2rem 0;padding-top:2rem}
+.pathways h2{margin:0 0 1rem;font-size:clamp(1.5rem,3vw,2rem)}
+.pathways a{color:var(--magenta-700)}
+.pathways ul{list-style:none;padding:0;margin:0 0 2rem}
+.pathways li{position:relative;margin-top:1rem;padding-left:1.45rem}
+.pathways li::before{content:"";position:absolute;left:0;top:.5em;width:.65rem;height:.65rem;border-radius:50%;background:var(--dot,var(--magenta))}
+.pathways li:nth-child(2){--dot:var(--purple)}
+.pathways li:nth-child(3){--dot:var(--blue)}
+.pathways li:nth-child(4){--dot:var(--teal)}
+.pathways li:nth-child(5){--dot:var(--sunshine)}
+@media(max-width:700px){
+ .partners-hero h1{font-size:clamp(26px,7.6vw,38px)}
+ .partners-hero .eyebrow{font-size:11px}
+ .partners-hero .bubbles.sm{width:145px;height:145px;right:-45px;top:-65px}
+}

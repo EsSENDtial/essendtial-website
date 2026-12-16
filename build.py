@@ -6,7 +6,7 @@ REF_EMAIL = 'gary.rivera@essendtial.co.uk'
 PHONE = '07946 354737'
 DSL = ('Diana Fonseca', '07711572525', 'diana.fonseca@essendtial.co.uk')
 DDSL = ('Gary Rivera', '07946 354737', 'gary.rivera@essendtial.co.uk')
-NAV = [('index', 'Home'), ('about', 'About us'), ('what-we-offer', 'What we offer'), ('families', 'Families'), ('safeguarding', 'Safeguarding'), ('careers', 'Careers'), ('contact', 'Contact')]
+NAV = [('index', 'Home'), ('about', 'About us'), ('what-we-offer', 'What we offer'), ('families', 'Families'), ('partners', 'Partners'), ('safeguarding', 'Safeguarding'), ('careers', 'Careers'), ('contact', 'Contact')]
 DOTS = ['#E8188A', '#9B3A97', '#2F6DB5', '#1CB0E6', '#35BFB5', '#7AC143', '#FBB035', '#FFDE17', '#F26A3D']
 _B = [(18,14,34,'#FBB035'),(40,6,24,'#E8188A'),(46,26,22,'#9B3A97'),(30,42,20,'#2F6DB5'),(14,44,10,'#1CB0E6'),(8,30,11,'#35BFB5'),(10,14,8,'#7AC143'),(4,22,5,'#F26A3D'),(30,6,6,'#FFDE17')]
 def bubbles(cls='tr'):
@@ -227,6 +227,32 @@ PAGES['accessibility'] = ('Accessibility', 'Accessibility statement for the EsSE
 <h2>How we have made this website accessible</h2><ul><li>Body text uses Atkinson Hyperlegible, a typeface designed for low-vision readers</li><li>Colour combinations meet WCAG 2.2 AA contrast</li><li>Every page can be used with a keyboard, with a visible focus outline and a "skip to main content" link</li><li>Pages work at 400% zoom and on small screens</li><li>Animations are turned off if you have asked your device to reduce motion</li></ul>
 <h2>Known issues</h2><p>Some downloadable documents are PDF or Word files that may not be fully accessible to screen readers. If you need a document in another format, such as easy read, large print or plain text, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we will send it within 5 working days.</p>
 <h2>Tell us about a problem</h2><p>If you find something on this website hard to use, please email <a href="mailto:{EMAIL}">{EMAIL}</a>. We aim to WCAG 2.2 level AA. This statement was prepared in December 2026.</p></div></section>''')
+# ---------------- EDUCATIONAL PARTNERS ----------------
+PAGES['partners'] = ('Educational Partners &amp; Course Providers',
+    'Explore distance learning courses from Open Study College.',
+    f'''<section class="page-hero partners-hero">{bubbles('sm')}<div class="container">
+<span class="eyebrow">Distance learning</span>
+<h1>Educational Partners &amp; Course Providers</h1>
+</div></section>
+<section class="section white partners-body" aria-label="Open Study College"><div class="container narrow prose">
+<img src="/assets/img/open-study-college.jpg" alt="Open Study College" width="1536" height="172">
+<p>Open Study College is a distance learning course provider that has helped over 150,000 learners globally take the next step towards achieving their ambitions, born from a genuine passion to improve the lives of others through education.</p>
+<p>Offering more than 700 courses ranging from accounting and IT through to beauty therapy and childcare, all our qualifications are independently accredited by established awarding organisations.</p>
+<p>Whether you are seeking a career change, looking to learn a new skill, or dreaming of going to university, your learning journey has no end at Open Study College.</p>
+<section class="pathways" aria-labelledby="pathways">
+<h2 id="pathways">Educational Pathways</h2>
+<p>Open Study College offers the courses below. The relevant awarding bodies issue the qualifications. esSENDtial does not award them.</p>
+<ul>
+<li><strong>Pearson Edexcel Functional Skills</strong> in <a href="https://www.openstudycollege.com/courses/functional-skills-english-level-2">English</a> and <a href="https://www.openstudycollege.com/courses/functional-skills-maths-level-2">Maths</a> at Level 2</li>
+<li><strong>GCSEs and A Levels</strong></li>
+<li><strong><a href="https://www.openstudycollege.com/collections/ncfe-cache">NCFE CACHE qualifications</a></strong> in childcare, education, and health and social care</li>
+<li><strong>Vocational qualifications</strong> that develop practical skills for work</li>
+<li><strong>Flexible online learning and examination options</strong><br>Study at your own pace. Exam arrangements vary by course. GCSE and A Level exams generally take place in person at an approved centre. <a href="https://www.openstudycollege.com/how-it-works">Check study and exam options</a>.</li>
+</ul>
+</section>
+<a class="btn btn-primary" href="https://www.openstudycollege.com/">Visit Open Study College</a>
+</div></section>''')
+
 # ---------------- 404 ----------------
 PAGES['404'] = ('Page not found', 'Page not found.', hero('Error 404', 'Sorry, we can\'t find that page.', 'It may have moved. Try the menu above, or go back to the <a href="/">home page</a>.'))
 
