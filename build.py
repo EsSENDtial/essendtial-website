@@ -68,6 +68,17 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+ACCESSIBILITY_STYLE = '''<style>
+main .prose{line-height:1.7}
+main .prose h2{font-size:clamp(23px,3vw,30px);line-height:1.35;margin:42px 0 16px}
+main .prose .note{margin-top:0;padding:clamp(20px,4vw,32px)}
+main .prose .note h2,main .prose .standard h2{margin-top:0}
+main .note p:last-child{margin:0}
+main .prose li{margin-bottom:18px;padding-left:6px}
+main a{overflow-wrap:anywhere;text-underline-offset:4px}
+main .standard{border-top:1px solid var(--grey-200);margin-top:40px;padding-top:32px}
+</style>'''
+
 COMPLAINTS_STYLE = '''<style>
 main .prose{line-height:1.65}
 main .note h2,main .prose h3{margin:0 0 14px;line-height:1.35;font-size:clamp(20px,3vw,24px)}
@@ -186,7 +197,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else POLICIES_STYLE if slug == 'policies' else COMPLAINTS_STYLE if slug == 'complaints' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else POLICIES_STYLE if slug == 'policies' else COMPLAINTS_STYLE if slug == 'complaints' else ACCESSIBILITY_STYLE if slug == 'accessibility' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -200,7 +211,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies', 'complaints') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies', 'complaints', 'accessibility') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -376,11 +387,25 @@ PAGES['privacy'] = ('Privacy', 'How the EsSENDtial website handles personal info
 <h2>Full privacy notices</h2><ul><li><a href="/assets/docs/esd-n01-privacy-notice-for-learners-easy-read.pdf">Young people (easy read)</a></li><li><a href="/assets/docs/esd-n02-privacy-notice-for-parents-and-carers.pdf">Parents and carers</a></li><li><a href="/assets/docs/esd-n03-privacy-notice-for-staff-and-applicants.pdf">Staff and job applicants</a></li></ul>
 <h2>Your rights and complaints</h2><p>You can ask to see, correct or delete your information. Contact us as above. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p></div></section>''')
 # ---------------- ACCESSIBILITY ----------------
-PAGES['accessibility'] = ('Accessibility', 'Accessibility statement for the EsSENDtial website.', hero('Accessibility', 'Accessibility statement.', 'We want everyone to be able to use this website, including people who use screen readers, keyboard navigation or magnification.') + f'''
+PAGES['accessibility'] = ('Accessibility', 'Accessibility statement for the EsSENDtial website.', f'''<section class="page-hero">{bubbles('sm')}<div class="container"><h1>Accessibility statement</h1><p class="lead">We want everyone to be able to use our website. If you find a page difficult to use or need a document in a different format, please tell us.</p></div></section>
 <section class="section white"><div class="container narrow prose">
-<h2>How we have made this website accessible</h2><ul><li>Body text uses Atkinson Hyperlegible, a typeface designed for low-vision readers</li><li>Colour combinations meet WCAG 2.2 AA contrast</li><li>Every page can be used with a keyboard, with a visible focus outline and a "skip to main content" link</li><li>Pages work at 400% zoom and on small screens</li><li>Animations are turned off if you have asked your device to reduce motion</li></ul>
-<h2>Known issues</h2><p>Some downloadable documents are PDF or Word files that may not be fully accessible to screen readers. If you need a document in another format, such as easy read, large print or plain text, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we will send it within 5 working days.</p>
-<h2>Tell us about a problem</h2><p>If you find something on this website hard to use, please email <a href="mailto:{EMAIL}">{EMAIL}</a>. We aim to WCAG 2.2 level AA. This statement was prepared in December 2026.</p></div></section>''')
+<div class="note note-info"><h2>Need a document in another format?</h2>
+<p>Some PDF and Word documents may be difficult to use with a screen reader.</p>
+<p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with the name of the document and the format you need, such as easy read, large print or plain text.</p>
+<p>We’ll send it to you within <strong>5 working days</strong>.</p></div>
+<h2>Using this website</h2>
+<ul>
+<li>Press <strong>Tab</strong> when you first open a page to find the “Skip to main content” link. Press <strong>Enter</strong> to go straight to the main text.</li>
+<li>As you move through links and buttons with your keyboard, an outline shows where you are.</li>
+<li>You can use your browser’s zoom controls to make the text larger.</li>
+<li>We use Atkinson Hyperlegible, a font designed for people with low vision.</li>
+<li>If you turn on reduced motion on your device, the website switches off animations.</li>
+</ul>
+<h2>Tell us about a problem</h2>
+<p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and tell us what you found difficult. If you can, include the page link so we can find the problem.</p>
+<div class="standard"><h2>Our accessibility aim</h2>
+<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+<p>Statement prepared in December 2026.</p></div></div></section>''')
 # ---------------- EDUCATIONAL PARTNERS ----------------
 PAGES['partners'] = ('Educational Partners &amp; Course Providers',
     'Explore distance learning courses from Open Study College.',
