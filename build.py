@@ -68,6 +68,19 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+CAREERS_STYLE = '''<style>
+main .section .container{max-width:820px}
+main .grid.g2{grid-template-columns:minmax(0,1fr);gap:40px}
+main .g2>div+div,main .checks{border-top:1px solid var(--grey-200);padding-top:36px}
+main .checks{margin-top:44px}
+main h2{font-size:clamp(24px,3vw,32px);line-height:1.3;text-wrap:balance}
+main p,main li{line-height:1.65}
+main .ticks li{margin-bottom:16px}
+main .card{padding:clamp(20px,4vw,38px)}
+main .card a{overflow-wrap:anywhere}
+main .lead+.lead{margin-top:20px}
+</style>'''
+
 PARTNERS_STYLE = '''<style>
 .partners-body .narrow{max-width:760px}
 .partners-body p,.pathways li{line-height:1.7}
@@ -120,7 +133,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -134,7 +147,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -235,11 +248,12 @@ PAGES['safeguarding'] = ('Safeguarding', 'How EsSENDtial keeps young people safe
 <div class="card outline"><h3>Safe sessions</h3><p>Risk assessments for every home and venue, check-in and check-out for every lone session, and ID badges.</p></div></div>
 <div class="btn-row"><a class="btn btn-primary" href="/assets/docs/esd-01-safeguarding-and-child-protection-policy.pdf">Safeguarding policy (PDF)</a><a class="btn btn-outline" href="/assets/docs/safeguarding-poster-a4.pdf">Safeguarding poster (PDF)</a></div></div></section>''')
 # ---------------- CAREERS ----------------
-PAGES['careers'] = ('Careers', 'Join EsSENDtial as a tutor or specialist support worker and help young people with SEND learn in a way that fits them.', hero('Careers', 'Tutors who make learning feel possible.', 'We are looking for kind, patient and skilled people to work one-to-one with young people with SEND across Buckinghamshire. Self-employed roles only.') + f'''
-<section class="section white"><div class="container"><div class="grid g2"><div><h2>Who we are looking for</h2><ul class="ticks"><li>Experience of teaching, tutoring, mentoring or supporting young people with SEND</li><li>Subject knowledge, especially English, maths or a practical or creative subject</li><li>Calm, reliable and good at building trust</li><li>A full driving licence is helpful, as sessions take place across Buckinghamshire</li></ul></div>
-<div><h2>What we offer</h2><ul class="ticks teal"><li>Full induction, safeguarding trainning and access to professional development</li><li>Regular supervision and support from experienced EOTAS practitioners</li><li>Flexible hours around a learner timetable</li><li>The chance to make a real difference to one young person at a time</li></ul></div></div>
-<div class="card tint-magenta mt40"><h3>How to apply</h3><p>Email <a href="mailto:{DSL[2]}">{DSL[2]}</a> to ask for an application form. We do not accept CVs alone, because we need a full employment history.</p>
-<p><strong>Our commitment to safeguarding:</strong> EsSENDtial is committed to safeguarding and promoting the welfare of children and young people. All posts are subject to safer recruitment checks, including an enhanced DBS check with children's barred list check, two references, identity and right to work checks, and online searches for shortlisted candidates. Roles working with children are exempt from the Rehabilitation of Offenders Act 1974. Read our <a href="/assets/docs/esd-n03-privacy-notice-for-staff-and-applicants.pdf">privacy notice for applicants</a>.</p></div></div></section>''')
+PAGES['careers'] = ('Careers', 'Join EsSENDtial as a tutor or specialist support worker and help young people with SEND learn in a way that fits them.', hero('Careers', 'Tutors who make learning feel possible.', 'We’re looking for kind, patient tutors and specialist support workers who take time to get to know young people with special educational needs and disabilities (SEND).</p><p class="lead"><strong>All roles are self-employed.</strong>') + f'''
+<section class="section white"><div class="container"><div class="grid g2"><div><h2>What you’ll do</h2><p>You’ll start with what each young person enjoys and what they want to achieve. You’ll plan activities around those interests and adapt your approach as their needs change.</p><p>Sessions take place in the young person’s home or in the community, including libraries and workshops.</p></div>
+<div><h2>What we’re looking for</h2><ul class="ticks"><li>Experience of teaching, tutoring, mentoring or supporting young people with SEND</li><li>Knowledge and skills in a range of subjects or specialist areas that can support young people’s learning and development.</li><li>A calm, reliable approach and the ability to build trust</li><li>A full driving licence is helpful for travelling between sessions</li></ul></div>
+<div><h2>What we offer</h2><ul class="ticks teal"><li>Full induction, safeguarding training and access to professional development</li><li>Regular supervision and support from practitioners experienced in education otherwise than at school (EOTAS)</li><li>Flexible hours that fit around the young person’s timetable</li><li>The chance to help young people build confidence and work towards their own goals</li></ul></div></div>
+<div class="card tint-magenta mt40"><h2>How to apply</h2><p>Email <a href="mailto:{DSL[2]}">{DSL[2]}</a> to ask for an application form. Please include your full employment history on the form. We cannot accept a CV on its own.</p>
+</div><div class="checks"><h2>Our commitment to safeguarding</h2><p>EsSENDtial is committed to safeguarding and promoting the welfare of children and young people.</p><p>All posts are subject to safer recruitment checks, including an enhanced DBS check with children's barred list check, two references, identity and right to work checks, and online searches for shortlisted candidates. Roles working with children are exempt from the Rehabilitation of Offenders Act 1974.</p><p>Read our <a href="/assets/docs/esd-n03-privacy-notice-for-staff-and-applicants.pdf">privacy notice for applicants</a>.</p></div></div></section>''')
 # ---------------- CONTACT ----------------
 PAGES['contact'] = ('Contact us', 'Contact EsSENDtial about referrals, careers or general questions.', hero('Contact', 'Get in touch.', 'We are happy to talk through a referral, answer questions from families, or tell you more about working with us.') + f'''
 <section class="section white"><div class="container"><div class="grid g3">
