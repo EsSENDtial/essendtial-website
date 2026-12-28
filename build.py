@@ -6,7 +6,7 @@ REF_EMAIL = 'gary.rivera@essendtial.co.uk'
 PHONE = '07946 354737'
 DSL = ('Diana Fonseca', '07711572525', 'diana.fonseca@essendtial.co.uk')
 DDSL = ('Gary Rivera', '07946 354737', 'gary.rivera@essendtial.co.uk')
-NAV = [('index', 'Home'), ('about', 'About us'), ('what-we-offer', 'What we offer'), ('families', 'Families'), ('partners', 'Partners'), ('safeguarding', 'Safeguarding'), ('careers', 'Careers'), ('contact', 'Contact')]
+NAV = [('index', 'Home'), ('about', 'About us'), ('what-we-offer', 'What we offer'), ('families', 'Families'), ('partners', 'Partners'), ('videos', 'Videos'), ('safeguarding', 'Safeguarding'), ('careers', 'Careers'), ('contact', 'Contact')]
 DOTS = ['#E8188A', '#9B3A97', '#2F6DB5', '#1CB0E6', '#35BFB5', '#7AC143', '#FBB035', '#FFDE17', '#F26A3D']
 _B = [(18,14,34,'#FBB035'),(40,6,24,'#E8188A'),(46,26,22,'#9B3A97'),(30,42,20,'#2F6DB5'),(14,44,10,'#1CB0E6'),(8,30,11,'#35BFB5'),(10,14,8,'#7AC143'),(4,22,5,'#F26A3D'),(30,6,6,'#FFDE17')]
 def bubbles(cls='tr'):
@@ -176,8 +176,6 @@ main .card h3{margin-bottom:20px}
 
 def layout(slug, title, desc, body):
     nav = ''.join(f'<li><a href="/{"" if s=="index" else s}"{" aria-current=page" if s==slug else ""}>{t}</a></li>' for s, t in NAV)
-    if slug == 'index':
-        nav = nav.replace('<li><a href="/safeguarding"', '<li><a href="/videos">Videos</a></li><li><a href="/safeguarding"')
     dots = ''.join(f'<span style="background:{c}"></span>' for c in DOTS)
     full_title = 'EsSENDtial | Personalised alternative provision' if slug == 'index' else f'{title} | EsSENDtial'
     url = SITE + ('/' if slug == 'index' else '/' + slug)
