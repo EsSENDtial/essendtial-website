@@ -14,7 +14,20 @@
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 
-</head>
+<style>
+main .section .container{max-width:820px}
+main .grid.g2{grid-template-columns:minmax(0,1fr);gap:26px}
+main .ref-block{margin-top:44px;padding-top:36px;border-top:1px solid var(--grey-200)}
+main .note,main .card{padding:clamp(20px,4vw,32px)}
+main .note{margin:32px 0}main .note p:last-child{margin:0}
+main h2{font-size:clamp(24px,3vw,32px);line-height:1.3;text-wrap:balance}
+main p,main li{line-height:1.65}
+main ol{padding-left:1.5em}main ol li{padding-left:8px}main ol li::marker{font-weight:bold;color:var(--magenta-700)}
+main li,main .ticks li{margin-bottom:16px}
+main a{overflow-wrap:anywhere}
+main .btn{text-align:center}
+@media(max-width:600px){main .btn{width:100%;padding:14px 12px}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -24,22 +37,40 @@
 <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about">About us</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">Families</a></li><li><a href="/partners">Partners</a></li><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/careers">Careers</a></li><li><a href="/contact">Contact</a></li><li><a class="btn btn-primary" href="/referrals">Make a referral</a></li></ul></nav>
 </div></header>
 <main id="main">
-<section class="page-hero"><div class="bubbles sm" aria-hidden="true"><span style="left:23.1%;top:17.9%;width:43.6%;height:43.6%;background:#FBB035"></span><span style="left:51.3%;top:7.7%;width:30.8%;height:30.8%;background:#E8188A"></span><span style="left:59.0%;top:33.3%;width:28.2%;height:28.2%;background:#9B3A97"></span><span style="left:38.5%;top:53.8%;width:25.6%;height:25.6%;background:#2F6DB5"></span><span style="left:17.9%;top:56.4%;width:12.8%;height:12.8%;background:#1CB0E6"></span><span style="left:10.3%;top:38.5%;width:14.1%;height:14.1%;background:#35BFB5"></span><span style="left:12.8%;top:17.9%;width:10.3%;height:10.3%;background:#7AC143"></span><span style="left:5.1%;top:28.2%;width:6.4%;height:6.4%;background:#F26A3D"></span><span style="left:38.5%;top:7.7%;width:7.7%;height:7.7%;background:#FFDE17"></span></div><div class="container"><span class="eyebrow">For schools and local authorities</span><h1>Make a referral.</h1><p class="lead">We accept referrals from local authorities and schools. We look at every referral individually and only say yes when we can meet the young person's needs safely.</p></div></section>
-<section class="section white"><div class="container"><div class="grid g2"><div>
-<h2>How to refer</h2><ol class="prose" style="padding-left:22px"><li>Download and complete our <a href="/assets/docs/essendtial-referral-form.docx">referral form (Word)</a>.</li><li>Send it with the EHCP and recent reports by <strong>secure email</strong> to <a href="mailto:gary.rivera@essendtial.co.uk">gary.rivera@essendtial.co.uk</a>.</li><li>We acknowledge your referral within <strong>3 working days</strong>.</li><li>We meet the young person and family where appropriate, and decide within <strong>15 working days</strong> of a complete referral.</li><li>If we can help, we send a proposal and agree a Placement Agreement before anything starts.</li></ol>
-<div class="note note-info"><h3>Please do not send referrals by ordinary email</h3><p>Referrals contain sensitive information. Use your organisation's secure email system. If you are not sure, call us first on <a href="tel:07946354737">07946 354737</a>.</p></div>
-<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/essendtial-referral-form.docx">Download the referral form</a><a class="btn btn-outline" href="/assets/docs/esd-09-admissions-referral-and-induction-policy.pdf">Admissions policy (PDF)</a></div></div>
-<div><h2>What to send</h2><ul class="ticks"><li>Young person and family details, including who has parental responsibility</li><li>Education history, attendance and any exclusions</li><li>The EHCP and latest annual review, or SEN support plan</li><li>Professional reports (for example educational psychology or speech and language)</li><li>Safeguarding information and any risk assessment</li><li>Medical needs</li><li>The hours, outcomes and length of placement you want</li><li>Named contacts for safeguarding, attendance and contracts</li></ul>
-<div class="card tint-sun mt24"><h3>Urgent referrals</h3><p>Call us. Urgent placements still need every essential safeguarding, staffing and risk check, but we will work quickly with you.</p></div></div></div></div></section>
-<section class="section"><div class="container"><span class="eyebrow">Our commitments to commissioners</span><h2>What you can expect.</h2><div class="grid g2 mt40">
+<section class="page-hero"><div class="bubbles sm" aria-hidden="true"><span style="left:23.1%;top:17.9%;width:43.6%;height:43.6%;background:#FBB035"></span><span style="left:51.3%;top:7.7%;width:30.8%;height:30.8%;background:#E8188A"></span><span style="left:59.0%;top:33.3%;width:28.2%;height:28.2%;background:#9B3A97"></span><span style="left:38.5%;top:53.8%;width:25.6%;height:25.6%;background:#2F6DB5"></span><span style="left:17.9%;top:56.4%;width:12.8%;height:12.8%;background:#1CB0E6"></span><span style="left:10.3%;top:38.5%;width:14.1%;height:14.1%;background:#35BFB5"></span><span style="left:12.8%;top:17.9%;width:10.3%;height:10.3%;background:#7AC143"></span><span style="left:5.1%;top:28.2%;width:6.4%;height:6.4%;background:#F26A3D"></span><span style="left:38.5%;top:7.7%;width:7.7%;height:7.7%;background:#FFDE17"></span></div><div class="container"><span class="eyebrow">For schools and local authorities</span><h1>Make a referral</h1><p class="lead">Schools and local authorities can refer a young person to esSENDtial. We consider each referral individually and only offer a place when we can meet the young person’s needs safely.</p></div></section>
+<section class="section white"><div class="container"><h2>How to refer</h2>
+<p>Complete our <a href="/assets/docs/essendtial-referral-form.docx">referral form (Word)</a> and gather the documents listed below.</p>
+<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/essendtial-referral-form.docx">Download the referral form</a><a class="btn btn-outline" href="/assets/docs/esd-09-admissions-referral-and-induction-policy.pdf">Admissions policy (PDF)</a></div>
+<div class="note note-info"><h3>Use secure email only</h3>
+<p>Send the form and supporting documents to Gary Rivera at <a href="mailto:gary.rivera@essendtial.co.uk">gary.rivera@essendtial.co.uk</a> using your organisation’s secure email system.</p>
+<p>Please don’t use ordinary email. If you’re unsure how to send the referral securely, call <a href="tel:07946354737">07946 354737</a> first.</p></div>
+<div class="card tint-sun"><h3>Urgent referrals</h3><p>Call us on 07946 354737. We still complete all essential safeguarding, staffing, risk and registration checks. We need a signed Placement Agreement or a written interim agreement from the school or local authority.</p></div>
+<div class="ref-block"><h2>What to include</h2>
+<ul class="ticks">
+<li>Details of the young person and their family, including who has parental responsibility</li>
+<li>Education history, any exclusions and attendance records for the last 12 months</li>
+<li>The Education, Health and Care Plan (EHCP) and latest annual review, or the SEN support plan</li>
+<li>Recent professional reports, such as educational psychology or speech and language reports</li>
+<li>Safeguarding information, risk assessments and any behaviour or support plans</li>
+<li>Medical needs</li>
+<li>Requested hours, placement length, intended outcomes and funding details</li>
+<li>Named contacts for safeguarding, attendance and contracts</li>
+</ul></div>
+<div class="ref-block"><h2>What happens next?</h2>
+<ol><li>We acknowledge your referral within <strong>3 working days</strong> and let you know if anything is missing.</li>
+<li>We review the young person’s needs and, where appropriate, meet them and their family to understand their interests, strengths and support needs.</li>
+<li>We make a decision within <strong>15 working days</strong> of receiving a complete referral, or sooner if the contract requires it.</li>
+<li>If we can offer a place, we send you a proposal and ask you to sign a Placement Agreement before the placement starts. If we can’t offer a place, we explain why in writing.</li></ol></div>
+</div></section>
+<section class="section"><div class="container"><h2>Our commitments to commissioners</h2><div class="grid g2 mt40">
 <div class="card"><h3>Written confirmation of checks</h3><p>Before a new tutor meets your young person, we confirm their DBS, barred list and other checks in writing.</p></div>
-<div class="card"><h3>Same-day communication</h3><p>Unexplained absences reported within one hour of the start time, and safeguarding concerns shared the same working day.</p></div>
+<div class="card"><h3>Same-day communication</h3><p>We report unexplained absences within one hour of the session start time and share safeguarding concerns the same working day.</p></div>
 <div class="card"><h3>Registered provider</h3><p>Listed on the UK Register of Learning Providers, UKPRN 10099489. <a href="https://ukrlp.education.gov.uk/search/provider/10099489">Check our record</a>.</p></div>
-<div class="card"><h3>Regular reporting</h3><p>Weekly attendance and progress reports, formal progress reviews based on individual needs and individual target reviews at agreed intervals or earlier where required.</p></div></div></div></section>
+<div class="card"><h3>Regular reporting</h3><p>We report attendance and share progress updates as set out in the Placement Agreement. Each term, we provide a full written progress report and hold a review meeting with the young person, their family and the commissioner.</p></div></div></div></section>
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community across Buckinghamshire.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:hello@essendtial.co.uk">hello@essendtial.co.uk</a></li><li><a href="tel:07946354737">07946 354737</a></li><li><a href="/contact">Contact us</a></li></ul></div>

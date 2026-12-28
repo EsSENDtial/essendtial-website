@@ -68,6 +68,21 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+REFERRALS_STYLE = '''<style>
+main .section .container{max-width:820px}
+main .grid.g2{grid-template-columns:minmax(0,1fr);gap:26px}
+main .ref-block{margin-top:44px;padding-top:36px;border-top:1px solid var(--grey-200)}
+main .note,main .card{padding:clamp(20px,4vw,32px)}
+main .note{margin:32px 0}main .note p:last-child{margin:0}
+main h2{font-size:clamp(24px,3vw,32px);line-height:1.3;text-wrap:balance}
+main p,main li{line-height:1.65}
+main ol{padding-left:1.5em}main ol li{padding-left:8px}main ol li::marker{font-weight:bold;color:var(--magenta-700)}
+main li,main .ticks li{margin-bottom:16px}
+main a{overflow-wrap:anywhere}
+main .btn{text-align:center}
+@media(max-width:600px){main .btn{width:100%;padding:14px 12px}}
+</style>'''
+
 CONTACT_STYLE = '''<style>
 main .section .container{max-width:820px}
 main .grid.g3{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -144,7 +159,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -158,7 +173,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -219,18 +234,36 @@ PAGES['what-we-offer'] = ('What we offer', 'Personalised education, mentoring an
 <div class="card outline mt24"><h3>School-commissioned</h3><p>A school places the young person with us part-time. They stay on the school roll and the school keeps responsibility for attendance and safeguarding, with us reporting to you the same day.</p></div></div></div></div></section>
 {cta(p='Families can ask us questions. Schools and local authorities can make a referral.')}''')
 # ---------------- REFERRALS ----------------
-PAGES['referrals'] = ('Make a referral', 'How schools and local authorities refer a young person to EsSENDtial, what to send and what happens next.', hero('For schools and local authorities', 'Make a referral.', 'We accept referrals from local authorities and schools. We look at every referral individually and only say yes when we can meet the young person\'s needs safely.') + f'''
-<section class="section white"><div class="container"><div class="grid g2"><div>
-<h2>How to refer</h2><ol class="prose" style="padding-left:22px"><li>Download and complete our <a href="/assets/docs/essendtial-referral-form.docx">referral form (Word)</a>.</li><li>Send it with the EHCP and recent reports by <strong>secure email</strong> to <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a>.</li><li>We acknowledge your referral within <strong>3 working days</strong>.</li><li>We meet the young person and family where appropriate, and decide within <strong>15 working days</strong> of a complete referral.</li><li>If we can help, we send a proposal and agree a Placement Agreement before anything starts.</li></ol>
-<div class="note note-info"><h3>Please do not send referrals by ordinary email</h3><p>Referrals contain sensitive information. Use your organisation's secure email system. If you are not sure, call us first on <a href="tel:07946354737">07946 354737</a>.</p></div>
-<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/essendtial-referral-form.docx">Download the referral form</a><a class="btn btn-outline" href="/assets/docs/esd-09-admissions-referral-and-induction-policy.pdf">Admissions policy (PDF)</a></div></div>
-<div><h2>What to send</h2><ul class="ticks"><li>Young person and family details, including who has parental responsibility</li><li>Education history, attendance and any exclusions</li><li>The EHCP and latest annual review, or SEN support plan</li><li>Professional reports (for example educational psychology or speech and language)</li><li>Safeguarding information and any risk assessment</li><li>Medical needs</li><li>The hours, outcomes and length of placement you want</li><li>Named contacts for safeguarding, attendance and contracts</li></ul>
-<div class="card tint-sun mt24"><h3>Urgent referrals</h3><p>Call us. Urgent placements still need every essential safeguarding, staffing and risk check, but we will work quickly with you.</p></div></div></div></div></section>
-<section class="section"><div class="container"><span class="eyebrow">Our commitments to commissioners</span><h2>What you can expect.</h2><div class="grid g2 mt40">
+PAGES['referrals'] = ('Make a referral', 'How schools and local authorities refer a young person to EsSENDtial, what to send and what happens next.', hero('For schools and local authorities', 'Make a referral', 'Schools and local authorities can refer a young person to esSENDtial. We consider each referral individually and only offer a place when we can meet the young person’s needs safely.') + f'''
+<section class="section white"><div class="container"><h2>How to refer</h2>
+<p>Complete our <a href="/assets/docs/essendtial-referral-form.docx">referral form (Word)</a> and gather the documents listed below.</p>
+<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/essendtial-referral-form.docx">Download the referral form</a><a class="btn btn-outline" href="/assets/docs/esd-09-admissions-referral-and-induction-policy.pdf">Admissions policy (PDF)</a></div>
+<div class="note note-info"><h3>Use secure email only</h3>
+<p>Send the form and supporting documents to {DDSL[0]} at <a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a> using your organisation’s secure email system.</p>
+<p>Please don’t use ordinary email. If you’re unsure how to send the referral securely, call <a href="tel:07946354737">{DDSL[1]}</a> first.</p></div>
+<div class="card tint-sun"><h3>Urgent referrals</h3><p>Call us on {DDSL[1]}. We still complete all essential safeguarding, staffing, risk and registration checks. We need a signed Placement Agreement or a written interim agreement from the school or local authority.</p></div>
+<div class="ref-block"><h2>What to include</h2>
+<ul class="ticks">
+<li>Details of the young person and their family, including who has parental responsibility</li>
+<li>Education history, any exclusions and attendance records for the last 12 months</li>
+<li>The Education, Health and Care Plan (EHCP) and latest annual review, or the SEN support plan</li>
+<li>Recent professional reports, such as educational psychology or speech and language reports</li>
+<li>Safeguarding information, risk assessments and any behaviour or support plans</li>
+<li>Medical needs</li>
+<li>Requested hours, placement length, intended outcomes and funding details</li>
+<li>Named contacts for safeguarding, attendance and contracts</li>
+</ul></div>
+<div class="ref-block"><h2>What happens next?</h2>
+<ol><li>We acknowledge your referral within <strong>3 working days</strong> and let you know if anything is missing.</li>
+<li>We review the young person’s needs and, where appropriate, meet them and their family to understand their interests, strengths and support needs.</li>
+<li>We make a decision within <strong>15 working days</strong> of receiving a complete referral, or sooner if the contract requires it.</li>
+<li>If we can offer a place, we send you a proposal and ask you to sign a Placement Agreement before the placement starts. If we can’t offer a place, we explain why in writing.</li></ol></div>
+</div></section>
+<section class="section"><div class="container"><h2>Our commitments to commissioners</h2><div class="grid g2 mt40">
 <div class="card"><h3>Written confirmation of checks</h3><p>Before a new tutor meets your young person, we confirm their DBS, barred list and other checks in writing.</p></div>
-<div class="card"><h3>Same-day communication</h3><p>Unexplained absences reported within one hour of the start time, and safeguarding concerns shared the same working day.</p></div>
+<div class="card"><h3>Same-day communication</h3><p>We report unexplained absences within one hour of the session start time and share safeguarding concerns the same working day.</p></div>
 <div class="card"><h3>Registered provider</h3><p>Listed on the UK Register of Learning Providers, UKPRN 10099489. <a href="https://ukrlp.education.gov.uk/search/provider/10099489">Check our record</a>.</p></div>
-<div class="card"><h3>Regular reporting</h3><p>Weekly attendance and progress reports, formal progress reviews based on individual needs and individual target reviews at agreed intervals or earlier where required.</p></div></div></div></section>''')
+<div class="card"><h3>Regular reporting</h3><p>We report attendance and share progress updates as set out in the Placement Agreement. Each term, we provide a full written progress report and hold a review meeting with the young person, their family and the commissioner.</p></div></div></div></section>''')
 # ---------------- FAMILIES ----------------
 faqs = [
     ('How can I get support for my child?', 'Your child’s school or local authority makes the referral. You can start by speaking to the school’s special educational needs coordinator (SENCO) or your contact at the local authority. You’re welcome to ask us questions directly.'),
