@@ -41,8 +41,37 @@ ABOUT_HEAD = '''<link rel="stylesheet" href="/assets/css/home-refresh-20261225.c
 #about .intro2{max-width:75ch}#about .teamheading{margin:2em 0 .8em}#about .people2{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}#about .people2 article{padding:clamp(22px,3vw,38px);border-radius:22px;background:#e7f7f5}#about .people2 article+article{background:#fff0f6}#about .people2 h3{font-size:clamp(25px,2vw,32px);margin:0}#about .role2{font-weight:700;font-size:17px;margin:8px 0 22px;line-height:1.5}#about .people2 p:last-child{margin:0;line-height:1.65}@media(max-width:800px){#about .people2{grid-template-columns:1fr}}
 </style>'''
 
+HOME_STYLE = '''<style>
+:root{--section:clamp(38px,5vw,64px)}.hero{padding:clamp(32px,4.6vw,62px) 0}.hero .lead{margin-bottom:12px}.voice{font-size:20px;font-weight:700;color:#116963}.home-story p{max-width:49ch}.home-story .lead{margin-bottom:12px}.read,.ask a{font-weight:bold;color:#9c125c}.values{padding-top:0}.values details{border:1px solid #d8d4da;padding:20px 24px;margin:0;background:white;border-radius:18px}.values summary{font:600 20px var(--display);color:#262331;cursor:pointer}.values details[open] summary{margin-bottom:14px}.home-values-list{grid-template-columns:1fr 1fr}.films{background:#f5eaf5}.ribbon{display:flex;align-items:center;justify-content:space-between;gap:28px}.ribbon h2{font-size:clamp(26px,3vw,38px);color:#632363}.ribbon p{font-size:19px;margin:0}.ribbon a{flex-shrink:0}.routes{margin-top:32px;gap:26px}.routes>div{padding:28px;border-radius:20px;background:#e6f7f6}.routes>div+div{background:#e8f0fa}.routes p{max-width:45ch}.ask{font-size:20px;margin-top:28px}.ask a{margin-left:6px}.site-footer{padding-top:40px}
+@media(max-width:900px){.hero-grid{gap:24px}.ribbon{display:block}.ribbon a{margin-top:20px}.home-values-list{grid-template-columns:1fr}.home-brand-hero{max-width:420px}}
+@media(max-width:620px){.hero h1{font-size:clamp(30px,9vw,42px)}.hero .lead,.voice{font-size:18px;line-height:1.45}.hero .eyebrow{font-size:11px;letter-spacing:.13em}.hero .btn-row{gap:8px;margin-top:18px}.hero .btn{padding:12px 14px;font-size:14px}.values details,.routes>div{padding:18px}.values summary{font-size:17px}.safeguard-strip .container{gap:4px}.home-values-list li{display:block}.home-value-letter{float:left;margin-right:12px}.ribbon h2{overflow-wrap:anywhere}}
+
+.nav a{padding-inline:9px}.nav .btn{margin-left:0;padding-inline:14px}
+.quick{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:20px}.quick a{font-size:17px;color:#235a73;font-weight:bold}
+
+
+
+
+
+
+#our-partners{padding-bottom:44px}.partner{border-radius:20px;background:#e7f7f5;color:#163b3c;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 32px}.partner h2{font-size:27px;margin-bottom:8px}.partner p{margin:0;max-width:68ch;font-size:18px}.partner a{flex-shrink:0;color:#125e60}
+@media(max-width:1000px){.partner{align-items:start;flex-direction:column;gap:12px}}
+@media(max-width:600px){.partner{padding:20px}.quick{gap:5px 16px}.quick a{font-size:16px}}
+@media(max-width:355px){}
+
+.nav a{padding-inline:6px;font-size:14px}.nav .btn{padding-inline:11px}.nav ul{gap:3px}
+#our-values,#our-partners{scroll-margin-top:86px}#our-values{padding-top:36px}
+#our-values .home-values-list{grid-template-columns:1fr}
+#our-values .home-value-letter{float:none;margin:0}
+@media(max-width:1150px){.nav a{font-size:16px;padding:9px 13px}}
+@media(max-width:420px){.home-values-list li{gap:10px}.home-values-list h3{font-size:17px}.home-values-list li>div{min-width:0}.home-value-letter{min-width:40px}}
+[hidden]{display:none!important}
+</style>'''
+
 def layout(slug, title, desc, body):
     nav = ''.join(f'<li><a href="/{"" if s=="index" else s}"{" aria-current=page" if s==slug else ""}>{t}</a></li>' for s, t in NAV)
+    if slug == 'index':
+        nav = nav.replace('<li><a href="/safeguarding"', '<li><a href="/videos">Videos</a></li><li><a href="/safeguarding"')
     dots = ''.join(f'<span style="background:{c}"></span>' for c in DOTS)
     full_title = 'EsSENDtial | Alternative provision in Buckinghamshire' if slug == 'index' else f'{title} | EsSENDtial'
     url = SITE + ('/' if slug == 'index' else '/' + slug)
@@ -61,7 +90,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-{'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
+{'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -99,32 +128,23 @@ PAGES = {}
 # ---------------- HOME ----------------
 steps = [('Referral', 'A school or local authority gets in touch and sends us the referral information.', 'magenta'), ('Getting to know you', 'We meet the young person and the people who know them best.', 'blue'),
          ('A personal plan', 'Together we agree goals, a timetable and the right tutor.', 'teal'), ('Review and celebrate', 'Regular progress reports and personalised formal reviews based on each young person’s needs.', 'sun')]
-PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provision and mentoring for young people aged 6 to 25 with SEND, at home and in the community across Buckinghamshire.', f'''
+PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provision and mentoring for young people aged 6 to 25 with SEND, at home and in the community across Buckinghamshire.', '''<div id="homepage">
+
 <section class="hero"><div class="container hero-grid"><div>
 <span class="eyebrow">Personalised education · Buckinghamshire</span><h1>Different minds,<br><span class="home-hero-accent">bright futures.</span></h1>
-<p class="lead">Education should fit the young person, not the other way around. EsSENDtial provides personalised education and mentoring for young people with special educational needs and disabilities (SEND) who learn best outside a mainstream classroom.</p>
-<div class="btn-row"><a class="btn btn-primary" href="/referrals">Make a referral</a><a class="btn btn-outline" href="/about">How we work</a></div></div>
-<figure class="home-brand-hero"><img src="/assets/img/photos/essendtial-learning-hero.webp" alt="Illustrative scenes of outdoor navigation, one-to-one library tutoring and hands-on creative model-building, framed by colourful bubbles." width="1536" height="1024" decoding="async" fetchpriority="high"><figcaption>Illustrative learning experiences.</figcaption></figure></div></section>
-<section class="section white" id="our-values"><div class="container home-values"><div><h2>Our name. Our values.</h2><p class="lead">Every letter of our name stands for a value. Together, they define who we are and how we work.</p></div><ol class="home-values-list"><li><span class="home-value-letter home-value-magenta" aria-hidden="true">e</span><div><h3>Efficiency</h3><p>Making every step count.</p></div></li><li><span class="home-value-letter home-value-blue" aria-hidden="true">s</span><div><h3>Speed</h3><p>Responding promptly and thoughtfully.</p></div></li><li><span class="home-value-letter home-value-teal" aria-hidden="true">S</span><div><h3>Service</h3><p>Putting young people and families first.</p></div></li><li><span class="home-value-letter home-value-sun" aria-hidden="true">E</span><div><h3>Excellence</h3><p>Delivering exceptional support from the very first contact.</p></div></li><li><span class="home-value-letter home-value-green" aria-hidden="true">N</span><div><h3>Nurturing</h3><p>Creating a safe space to grow.</p></div></li><li><span class="home-value-letter home-value-orange" aria-hidden="true">D</span><div><h3>Delivery</h3><p>Turning individual plans into action.</p></div></li><li><span class="home-value-letter home-value-blue" aria-hidden="true">t</span><div><h3>Trust</h3><p>Being honest, reliable and consistent.</p></div></li><li><span class="home-value-letter home-value-magenta" aria-hidden="true">i</span><div><h3>Inclusion</h3><p>Recognising every mind and every voice.</p></div></li><li><span class="home-value-letter home-value-green" aria-hidden="true">a</span><div><h3>Achievement</h3><p>Achieving our goals through our students’ success.</p></div></li><li><span class="home-value-letter home-value-teal" aria-hidden="true">l</span><div><h3>Leadership</h3><p>Leading by example, raising standards and striving to be the best.</p></div></li></ol></div></section>
-<section class="section" id="our-approach"><div class="container home-story"><div><h2>Learning starts with the individual.</h2><p class="lead">We begin with what a young person enjoys, what motivates them and where they want to go.</p><p>Then we connect those interests to meaningful educational targets, building confidence and understanding at their own pace.</p><p><strong>Learning can happen beyond the classroom.</strong></p></div><div class="home-video"><video style="max-width:100%;height:auto" controls playsinline preload="metadata" poster="/assets/img/photos/essendtial-intro-poster.jpg" aria-label="Our story in 30 seconds" width="1280" height="720"><source src="/assets/video/essendtial-introduction.mp4" type="video/mp4"><track kind="captions" src="/assets/video/essendtial-introduction.vtt" srclang="en" label="English"><p><a href="/assets/video/essendtial-introduction.mp4">Download our introduction video</a>.</p></video><h3>Our story in 30 seconds</h3><p class="home-illustration-note">Illustrative scenes of learning activities.</p><details class="home-video-transcript"><summary>Read the video transcript</summary><p>Different minds, bright futures. Personalised education and mentoring. Learning beyond the classroom: fishing builds focus, patience and connection. Confidence through movement: fitness builds coordination, confidence and resilience. Turning interests into ambition: enterprise develops planning and problem-solving. Gentle instrumental orchestral music accompanies the illustrative scenes.</p></details></div></div></section>
-<section class="section white"><div class="container"><span class="eyebrow">What we offer</span><h2>Education and mentoring, side by side.</h2>
-<div class="grid g3 mt40">
-<div class="card tint-magenta">{icon('book','magenta')}<h3>Education</h3><p>Personalised one-to-one teaching built around each young person's interests and EHCP outcomes, with English and maths at its heart.</p></div>
-<div class="card tint-teal">{icon('heart','teal')}<h3>Mentoring</h3><p>A consistent, trusted adult who helps rebuild confidence, routines and relationships, at a pace that feels safe.</p></div>
-<div class="card tint-sun">{icon('route','sun')}<h3>Next steps</h3><p>Planning together for what comes next, whether that is returning to school, college, training or work.</p></div>
-</div><p class="mt40"><a href="/what-we-offer">See everything we offer</a></p></div></section>
-<section class="section"><div class="container"><span class="eyebrow">How it works</span><h2>Four simple steps.</h2>
-<div class="grid g4 mt40">{''.join(f'<div><div class="num bg-{c}">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d,c) in enumerate(steps))}</div></div></section>
-<section class="section white"><div class="container"><div class="grid g2" style="align-items:center">
-<div><span class="eyebrow">Who we work with</span><h2>Young people aged 6 to 25.</h2><p>Many of the young people we work with have an Education, Health and Care Plan (EHCP). Some are anxious about school, some are autistic, and some have social, emotional or mental health needs. Every one of them has strengths to build on.</p>
-<ul class="ticks"><li>One-to-one sessions at home, in community settings and online</li><li>12 to 18 hours per week, agreed with the commissioner</li><li>Available to local authorities and schools</li></ul></div>
-<div class="grid g2">
-<div class="card outline"><h4>For local authorities</h4><p>Education otherwise than in school (EOTAS) packages for young people with an EHCP.</p></div>
-<div class="card outline"><h4>For schools</h4><p>Part-time alternative provision while the young person stays on your roll.</p></div>
-<div class="card outline"><h4>For families</h4><p>Clear, regular updates and a named tutor you get to know.</p></div>
-<div class="card outline"><h4>For young people</h4><p>Learning that starts with what you enjoy and are good at.</p></div></div></div></div></section>
-<section class="section white"><div class="container"><h2>Working together for brighter futures.</h2><div class="grid g2 mt40"><div class="card outline"><h3>For schools and local authorities</h3><p>Individualised targets, safeguarding, regular progress updates and purposeful next steps.</p><p><a href="/what-we-offer">Explore our provision</a></p></div><div class="card outline"><h3>Our partnerships</h3><p>Our partnership with Open Study College supports flexible learning pathways and future aspirations.</p><p><a href="/partners">Meet our partners</a></p></div></div></div></section>
-{cta()}''')
+<p class="lead">We work with schools and local authorities to provide one-to-one teaching and mentoring for young people aged 6 to 25 with special educational needs and disabilities (SEND).</p><p class="voice">We start with what you enjoy and build learning around you.</p><div class="btn-row"><a class="btn btn-primary" target="_blank" rel="noopener" href="/referrals">Make a referral</a><a class="btn btn-outline" target="_blank" rel="noopener" href="/families">For families</a></div><div class="quick"><a href="/about#our-values">Our values →</a><a href="#our-partners">Our partnerships ↓</a></div></div><figure class="home-brand-hero"><img src="/assets/img/photos/essendtial-learning-hero.webp" alt="Illustrative scenes of outdoor navigation, one-to-one library tutoring and hands-on creative model-building, framed by colourful bubbles." width="1536" height="1024" decoding="async" fetchpriority="high"><figcaption>Illustrative learning experiences.</figcaption></figure></div></section>
+
+<section class="section white" id="our-approach"><div class="container home-story"><div>
+<span class="eyebrow">How we work</span><h2>Learning starts with the individual.</h2><p class="lead">We begin with what a young person enjoys, what motivates them and where they want to go.</p><p>Then we connect those interests to meaningful educational targets, building confidence and understanding at their own pace.</p><p><strong>Learning can happen beyond the classroom.</strong></p><a class="read" target="_blank" rel="noopener" href="/what-we-offer">Explore what we offer →</a>
+</div><div class="home-video"><video style="max-width:100%;height:auto" controls playsinline preload="metadata" poster="/assets/img/photos/essendtial-intro-poster.jpg" aria-label="Our story in 30 seconds" width="1280" height="720"><source src="/assets/video/essendtial-introduction.mp4" type="video/mp4"><track kind="captions" src="/assets/video/essendtial-introduction.vtt" srclang="en" label="English"><p><a href="/assets/video/essendtial-introduction.mp4">Download our introduction video</a>.</p></video><h3>Our story in 30 seconds</h3><p class="home-illustration-note">Illustrative scenes of learning activities.</p><details class="home-video-transcript"><summary>Read the video transcript</summary><p>Different minds, bright futures. Personalised education and mentoring. Learning beyond the classroom: fishing builds focus, patience and connection. Confidence through movement: fitness builds coordination, confidence and resilience. Turning interests into ambition: enterprise develops planning and problem-solving. Gentle instrumental orchestral music accompanies the illustrative scenes.</p></details></div></div></section>
+
+<section id="our-partners"><div class="container"><div class="partner"><div><h2>Our partnerships</h2><p>Students who want to gain a vocational qualification can explore courses through our partnership with <strong>Open Study College</strong>. Options include <strong>NCFE qualifications</strong>.</p></div><a class="read" href="/partners">Explore our partners →</a></div></div></section><section class="section films"><div class="container ribbon"><div><h2>Understanding Different Minds</h2><p>Seven short videos about how learning can feel and what can help.</p></div><a href="/videos" class="btn btn-primary">Watch our videos</a></div></section>
+<section class="section white"><div class="container"><h2>Getting started</h2><div class="grid g2 routes">
+<div><h3>For schools and local authorities</h3><p>We offer 12 to 18 hours of support a week, with a consistent tutor, weekly progress reports and regular reviews.</p><a class="read" target="_blank" rel="noopener" href="/referrals">How to make a referral →</a></div>
+<div><h3>For families</h3><p>Sessions can take place at home, in the community or online. A school or local council can make a referral for your child.</p><a class="read" target="_blank" rel="noopener" href="/families">What to expect →</a></div>
+</div>
+<div class="ask"><strong>Have a question?</strong> <a target="_blank" rel="noopener" href="/contact">Talk to us</a></div></div></section></div>''')
+
 # ---------------- ABOUT ----------------
 vals = [('Strengths first', 'We start with what a young person enjoys and is good at, and build learning from there.', 'magenta', 'star'), ('Small and consistent', 'The same trusted adults, week after week.', 'blue', 'users'),
         ('Learning everywhere', 'At home, in the community, in workshops and outdoors.', 'teal', 'home'), ('Open with families', 'Clear, regular updates for everyone involved.', 'sun', 'chat')]
