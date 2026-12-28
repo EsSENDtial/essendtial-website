@@ -68,6 +68,17 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+CONTACT_STYLE = '''<style>
+main .section .container{max-width:820px}
+main .grid.g3{grid-template-columns:minmax(0,1fr);gap:32px}
+main .card{padding:clamp(22px,5vw,42px)}
+main h2{font-size:clamp(23px,3vw,30px);line-height:1.35;margin-bottom:16px}
+main p{line-height:1.65}
+main .card a{overflow-wrap:anywhere;text-underline-offset:4px}
+main .tel{display:inline-block;font-size:1.15em}
+main .tel+br+a{display:inline-block;max-width:100%;margin-top:8px}
+</style>'''
+
 CAREERS_STYLE = '''<style>
 main .section .container{max-width:820px}
 main .grid.g2{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -133,7 +144,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -147,7 +158,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -255,12 +266,12 @@ PAGES['careers'] = ('Careers', 'Join EsSENDtial as a tutor or specialist support
 <div class="card tint-magenta mt40"><h2>How to apply</h2><p>Email <a href="mailto:{DSL[2]}">{DSL[2]}</a> to ask for an application form. Please include your full employment history on the form. We cannot accept a CV on its own.</p>
 </div><div class="checks"><h2>Our commitment to safeguarding</h2><p>EsSENDtial is committed to safeguarding and promoting the welfare of children and young people.</p><p>All posts are subject to safer recruitment checks, including an enhanced DBS check with children's barred list check, two references, identity and right to work checks, and online searches for shortlisted candidates. Roles working with children are exempt from the Rehabilitation of Offenders Act 1974.</p><p>Read our <a href="/assets/docs/esd-n03-privacy-notice-for-staff-and-applicants.pdf">privacy notice for applicants</a>.</p></div></div></section>''')
 # ---------------- CONTACT ----------------
-PAGES['contact'] = ('Contact us', 'Contact EsSENDtial about referrals, careers or general questions.', hero('Contact', 'Get in touch.', 'We are happy to talk through a referral, answer questions from families, or tell you more about working with us.') + f'''
+PAGES['contact'] = ('Contact us', 'Contact EsSENDtial about referrals, careers or general questions.', hero('Contact', 'Get in touch', 'Whether you’re a parent, a carer or a professional, we’re here to answer your questions. Choose the contact below that best fits what you need.') + f'''
 <section class="section white"><div class="container"><div class="grid g3">
-<div class="card tint-magenta"><h3>Referrals and commissioning</h3><p>{DDSL[0]}, Managing Director</p><p><a class="tel" href="tel:07946354737">{DDSL[1]}</a><br><a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a></p><p>Please send referrals by secure email only.</p></div>
-<div class="card tint-teal"><h3>General enquiries</h3><p>Families, partners and anyone else</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>We aim to reply within 2 working days.</p></div>
-<div class="card tint-sun"><h3>Safeguarding</h3><p>{DSL[0]}, Designated Safeguarding Lead</p><p><a class="tel" href="tel:07711572525">{DSL[1]}</a></p><p>In an emergency call 999.</p></div></div>
-<p class="mt40">Essendtial Ltd, 11 Guinions Road, High Wycombe, England, HP13 7NT. This is our registered office, not a teaching site: please contact us before visiting.</p></div></section>''')
+<div class="card tint-magenta"><h2>Referrals and commissioning</h2><p>Schools and local authorities can contact Gary to discuss support for a young person.</p><p>{DDSL[0]}, Managing Director</p><p><a class="tel" href="tel:07946354737">{DDSL[1]}</a><br><a href="mailto:{REF_EMAIL}">{REF_EMAIL}</a></p><p><strong>Please send referrals by secure email only.</strong></p></div>
+<div class="card tint-teal"><h2>General enquiries</h2><p>Contact us here if you have questions about support for your child, working with us or becoming a partner.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>We aim to reply within 2 working days.</p></div>
+<div class="card tint-sun"><h2>Safeguarding</h2><p>If you’re worried about a young person’s safety, call Diana straight away.</p><p>{DSL[0]}, Designated Safeguarding Lead</p><p><a class="tel" href="tel:{DSL[1]}">{DSL[1][:5]} {DSL[1][5:]}</a></p><p><strong>In an emergency, call 999.</strong></p></div></div>
+<div class="mt40"><h2>Registered office</h2><p>Essendtial Ltd, 11 Guinions Road, High Wycombe, England, HP13 7NT</p><p>We don’t teach at this address. Please contact us before visiting.</p></div></div></section>''')
 # ---------------- POLICIES ----------------
 docs = [('Safeguarding and Child Protection Policy', 'ESD-01', 'esd-01-safeguarding-and-child-protection-policy.pdf'), ('Behaviour, Anti-bullying and Physical Intervention Policy', 'ESD-04', 'esd-04-behaviour-anti-bullying-and-physical-intervention-policy.pdf'),
         ('Admissions, Referral and Induction Policy', 'ESD-09', 'esd-09-admissions-referral-and-induction-policy.pdf'), ('Curriculum, Teaching and Assessment Policy', 'ESD-10', 'esd-10-curriculum-teaching-and-assessment-policy.pdf'),
