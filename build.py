@@ -68,6 +68,21 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+POLICIES_STYLE = '''<style>
+main .page-hero h1{max-width:22ch;text-wrap:balance}
+main .narrow{max-width:820px}
+main h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin-bottom:20px}
+main .doc-list{gap:16px;grid-template-columns:minmax(0,1fr)}
+main .doc-list a{padding:20px 22px;gap:24px}
+main .doc-list strong{line-height:1.5}
+main .doc-list .meta{color:var(--grey-700);font-size:15px}
+main .formats{margin-top:44px}
+main .formats h2{font-size:22px;margin-bottom:10px}
+main .formats p{margin:0}
+main p{line-height:1.65}
+@media(max-width:620px){main .doc-list a{flex-direction:column;align-items:flex-start;gap:8px;padding:18px}main .doc-list strong{overflow-wrap:anywhere}}
+</style>'''
+
 REFERRALS_STYLE = '''<style>
 main .section .container{max-width:820px}
 main .grid.g2{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -159,7 +174,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else POLICIES_STYLE if slug == 'policies' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -173,7 +188,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -312,9 +327,10 @@ docs = [('Safeguarding and Child Protection Policy', 'ESD-01', 'esd-01-safeguard
         ('Data Protection and Information Security Policy', 'ESD-14', 'esd-14-data-protection-and-information-security-policy.pdf')]
 notices = [('Privacy notice for young people (easy read)', 'ESD-N01', 'esd-n01-privacy-notice-for-learners-easy-read.pdf'), ('Privacy notice for parents and carers', 'ESD-N02', 'esd-n02-privacy-notice-for-parents-and-carers.pdf'), ('Privacy notice for staff and applicants', 'ESD-N03', 'esd-n03-privacy-notice-for-staff-and-applicants.pdf')]
 dl = lambda L: '<ul class="doc-list">' + ''.join(f'<li><a href="/assets/docs/{f}"><strong>{t}</strong><span class="meta">{r} · PDF</span></a></li>' for t, r, f in L) + '</ul>'
-PAGES['policies'] = ('Policies', 'EsSENDtial policies and privacy notices for families, schools and local authorities.', hero('Policies', 'Our policies.', 'These are our main policies for families and commissioners. Schools and local authorities can request our full policy set, insurance certificates and staff check confirmations at any time.') + f'''
+PAGES['policies'] = ('Policies', 'EsSENDtial policies and privacy notices for families, schools and local authorities.', f'''<section class="page-hero">{bubbles('sm')}<div class="container"><h1>Policies and privacy notices</h1><p class="lead">Find out how we keep young people safe, support their learning and look after personal information.</p></div></section>
 <section class="section white"><div class="container narrow"><h2>Policies</h2>{dl(docs)}<h2 class="mt40">Privacy notices</h2>{dl(notices)}
-<p class="mt24">If you need a policy in another format, such as easy read or large print, please <a href="/contact">contact us</a>.</p></div></section>''')
+<div class="note note-info formats"><h2>Need a different format?</h2><p>Please <a href="/contact">contact us</a> if you need a policy in easy read, large print or another format.</p></div>
+<h2 class="mt40">For schools and local authorities</h2><p>You can request our full set of policies, insurance certificates and written confirmation of staff checks at any time.</p></div></section>''')
 # ---------------- COMPLAINTS ----------------
 PAGES['complaints'] = ('Complaints', 'How to make a complaint to EsSENDtial and what happens next.', hero('Complaints', 'Tell us if something is not right.', 'Complaining is free, you can do it in any way that suits you, and nobody will lose support because of it.') + f'''
 <section class="section white"><div class="container narrow prose">
