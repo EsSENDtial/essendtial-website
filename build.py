@@ -68,6 +68,16 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+FAMILIES_STYLE = '''<style>
+main .grid.g4{grid-template-columns:1fr;max-width:780px;margin:auto;gap:0}
+main .g4>div{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px;padding:32px 0}
+main .g4>div+div{border-top:1px solid var(--grey-200)}
+main .num{grid-row:1/3}main .g4 p{grid-column:2;margin:0}
+main .g4 h3{margin:4px 0 10px}main p{line-height:1.65}
+main details{margin-bottom:18px;padding:24px}main details p{margin:16px 0 0}
+@media(max-width:540px){main .g4>div{display:block;padding:24px 0}main details{padding:18px}main .lead{font-size:18px}}
+</style>'''
+
 OFFER_STYLE = '''<style>
 main .grid{grid-template-columns:1fr;gap:32px;max-width:850px;margin-inline:auto}
 main .card{padding:clamp(24px,4vw,44px)}
@@ -101,7 +111,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -115,7 +125,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug == 'what-we-offer' else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -189,17 +199,19 @@ PAGES['referrals'] = ('Make a referral', 'How schools and local authorities refe
 <div class="card"><h3>Registered provider</h3><p>Listed on the UK Register of Learning Providers, UKPRN 10099489. <a href="https://ukrlp.education.gov.uk/search/provider/10099489">Check our record</a>.</p></div>
 <div class="card"><h3>Regular reporting</h3><p>Weekly attendance and progress reports, formal progress reviews based on individual needs and individual target reviews at agreed intervals or earlier where required.</p></div></div></div></section>''')
 # ---------------- FAMILIES ----------------
-faqs = [('Who decides if my child can work with EsSENDtial?', 'Your child\'s school or local authority makes the referral. If you think EsSENDtial could help, talk to your child\'s school, SENCO or EHCP coordinator. You are also welcome to contact us with questions.'),
-        ('Where do sessions happen?', 'At home, in community settings such as libraries or workshops, or online. We agree the place with you and complete a safety check before the first session. An adult needs to be at home during home sessions for young people under 18.'),
-        ('How many hours will my child have?', 'Young people receive 12 to 18 hours per week, agreed with the school or council. We build up gradually if that helps your child settle.'),
-        ('Who will work with my child?', 'A consistent tutor matched to your child\'s interests and needs. Every tutor has an enhanced DBS check, references and safeguarding training, and carries an EsSENDtial ID badge.'),
-        ('How will I know how things are going?', 'Your tutor will talk with you regularly. You will receive weekly progress reports, with formal progress reviews based on your child’s individual needs.'),
-        ('What if I am not happy?', 'Please tell us. Most things can be sorted quickly. Our complaints policy explains every step, including an independent review.')]
-PAGES['families'] = ('For parents and carers', 'What to expect when your child works with EsSENDtial: sessions, tutors, safety and communication.', hero('For parents and carers', 'What to expect.', 'We know that finding the right support can be a long road. We will take time to get to know your child and keep you involved at every step.') + f'''
-<section class="section white"><div class="container"><div class="grid g4">{''.join(f'<div><div class="num bg-{c}">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d,c) in enumerate([('We meet you','We visit you and your child to listen and get to know them.','magenta'),('We plan together','We agree goals, timetable and the right tutor with you and the school or council.','blue'),('Sessions begin','Your child meets their tutor and we settle in at their pace.','teal'),('We keep in touch','Weekly progress reports and formal reviews based on individual needs.','sun')]))}</div></div></section>
+faqs = [
+    ('How can I get support for my child?', 'Your child’s school or local authority makes the referral. You can start by speaking to the school’s special educational needs coordinator (SENCO) or your contact at the local authority. You’re welcome to ask us questions directly.'),
+    ('Where do sessions happen?', 'Sessions take place at home or in the community, for example in a library or workshop. We agree the location with you and check it is safe before the first session.</p><p>If your child is under 18, an adult must be at home during home sessions.'),
+    ('How many hours will my child have?', 'Young people receive 12 to 18 hours per week, agreed with the school or council. We build up gradually if that helps your child settle.'),
+    ('Who will work with my child?', 'We aim to keep the same tutors working with your child so they can get to know each other. The level of support depends on your child’s needs. Every tutor has an enhanced DBS check, references and safeguarding training, and carries an EsSENDtial ID badge.'),
+    ('How will I know how things are going?', 'Our tutors will talk with you regularly about how your child is getting on. We send progress reports to the local authority. You can ask us for a copy at any time.'),
+    ('What if I have a concern?', 'Please tell us what’s worrying you so we can look into it. Our complaints policy explains every step, including an independent review.'),
+]
+PAGES['families'] = ('For parents and carers', 'What to expect when your child works with EsSENDtial: sessions, tutors, safety and communication.', hero('For parents and carers', 'What to expect for your child', 'You know your child best. We start by listening to you and your child to understand what they enjoy, what they find difficult and what helps them learn.') + f'''
+<section class="section white"><div class="container"><div class="grid g4">{''.join(f'<div><div class="num bg-{c}">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d,c) in enumerate([('We meet you and your child', 'At our first visit, we talk about what has worked well for your child and what they would like to achieve.', 'magenta'), ('We plan together', 'We agree goals and a timetable with you and the school or local authority. We match tutors to your child’s needs and interests.', 'blue'), ('Sessions begin', 'Our tutors give your child time to settle in and adapt activities to suit the way they learn.', 'teal'), ('We keep in touch', 'We stay in touch so you can share how things are going at home and ask questions.', 'sun')]))}</div></div></section>
 <section class="section"><div class="container narrow"><h2>Questions families ask</h2>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)}
 <p class="mt24">Read our <a href="/assets/docs/esd-n02-privacy-notice-for-parents-and-carers.pdf">privacy notice for parents and carers</a> and the <a href="/assets/docs/esd-n01-privacy-notice-for-learners-easy-read.pdf">easy-read notice for young people</a>.</p></div></section>
-{cta('Questions welcome', 'Not sure if we could help?', 'Get in touch and we will talk it through with you, or point you to the right people.')}''')
+{cta('Questions welcome', 'Would you like to talk about your child?', 'You can contact us directly with questions. Schools and local authorities can make a referral.')}''')
 # ---------------- SAFEGUARDING ----------------
 PAGES['safeguarding'] = ('Safeguarding', 'How EsSENDtial keeps young people safe, and who to contact if you are worried about a young person.', hero('Safeguarding', 'Keeping young people safe comes first.', 'Safeguarding is everyone\'s responsibility. If you are worried about a young person, tell us straight away. You do not need to be sure.') + f'''
 <section class="section white"><div class="container"><div class="note note-danger"><h3>If a young person is in immediate danger, call 999.</h3><p>Anyone can contact children's social care or the police directly. You do not need anyone's permission.</p></div>
