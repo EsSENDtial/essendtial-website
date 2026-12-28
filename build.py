@@ -179,7 +179,7 @@ def layout(slug, title, desc, body):
     if slug == 'index':
         nav = nav.replace('<li><a href="/safeguarding"', '<li><a href="/videos">Videos</a></li><li><a href="/safeguarding"')
     dots = ''.join(f'<span style="background:{c}"></span>' for c in DOTS)
-    full_title = 'EsSENDtial | Alternative provision in Buckinghamshire' if slug == 'index' else f'{title} | EsSENDtial'
+    full_title = 'EsSENDtial | Personalised alternative provision' if slug == 'index' else f'{title} | EsSENDtial'
     url = SITE + ('/' if slug == 'index' else '/' + slug)
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -211,7 +211,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies', 'complaints', 'accessibility') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies', 'complaints', 'accessibility', 'index', 'about', 'safeguarding') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -234,11 +234,11 @@ PAGES = {}
 # ---------------- HOME ----------------
 steps = [('Referral', 'A school or local authority gets in touch and sends us the referral information.', 'magenta'), ('Getting to know you', 'We meet the young person and the people who know them best.', 'blue'),
          ('A personal plan', 'Together we agree goals, a timetable and the right tutor.', 'teal'), ('Review and celebrate', 'Regular progress reports and personalised formal reviews based on each young person’s needs.', 'sun')]
-PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provision and mentoring for young people aged 6 to 25 with SEND, at home and in the community across Buckinghamshire.', '''<div id="homepage">
+PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provision and mentoring for young people aged 6 to 25 with SEND, at home and in the community.', '''<div id="homepage">
 
 <section class="hero"><div class="container hero-grid"><div>
-<span class="eyebrow">Personalised education · Buckinghamshire</span><h1>Different minds,<br><span class="home-hero-accent">bright futures.</span></h1>
-<p class="lead">We work with schools and local authorities to provide one-to-one teaching and mentoring for young people aged 6 to 25 with special educational needs and disabilities (SEND).</p><p class="voice">We start with what you enjoy and build learning around you.</p><div class="btn-row"><a class="btn btn-primary" target="_blank" rel="noopener" href="/referrals">Make a referral</a><a class="btn btn-outline" target="_blank" rel="noopener" href="/families">For families</a></div><div class="quick"><a href="/about#our-values">Our values →</a><a href="#our-partners">Our partnerships ↓</a></div></div><figure class="home-brand-hero"><img src="/assets/img/photos/essendtial-learning-hero.webp" alt="Illustrative scenes of outdoor navigation, one-to-one library tutoring and hands-on creative model-building, framed by colourful bubbles." width="1536" height="1024" decoding="async" fetchpriority="high"><figcaption>Illustrative learning experiences.</figcaption></figure></div></section>
+<span class="eyebrow">Personalised education</span><h1>Different minds,<br><span class="home-hero-accent">bright futures.</span></h1>
+<p class="lead">We work with schools and local authorities to provide personalised teaching and mentoring for young people aged 6 to 25 with special educational needs and disabilities (SEND).</p><p class="voice">We start with what you enjoy and build learning around you.</p><div class="btn-row"><a class="btn btn-primary" target="_blank" rel="noopener" href="/referrals">Make a referral</a><a class="btn btn-outline" target="_blank" rel="noopener" href="/families">For families</a></div><div class="quick"><a href="/about#our-values">Our values →</a><a href="#our-partners">Our partnerships ↓</a></div></div><figure class="home-brand-hero"><img src="/assets/img/photos/essendtial-learning-hero.webp" alt="Illustrative scenes of outdoor navigation, a tutor and student working together in a library and hands-on creative model-building, framed by colourful bubbles." width="1536" height="1024" decoding="async" fetchpriority="high"><figcaption>Illustrative learning experiences.</figcaption></figure></div></section>
 
 <section class="section white" id="our-approach"><div class="container home-story"><div>
 <span class="eyebrow">How we work</span><h2>Learning starts with the individual.</h2><p class="lead">We begin with what a young person enjoys, what motivates them and where they want to go.</p><p>Then we connect those interests to meaningful educational targets, building confidence and understanding at their own pace.</p><p><strong>Learning can happen beyond the classroom.</strong></p><a class="read" target="_blank" rel="noopener" href="/what-we-offer">Explore what we offer →</a>
@@ -246,8 +246,8 @@ PAGES['index'] = ('Home', 'EsSENDtial provides personalised alternative provisio
 
 <section id="our-partners"><div class="container"><div class="partner"><div><h2>Our partnerships</h2><p>Students who want to gain a vocational qualification can explore courses through our partnership with <strong>Open Study College</strong>. Options include <strong>NCFE qualifications</strong>.</p></div><a class="read" href="/partners">Explore our partners →</a></div></div></section><section class="section films"><div class="container ribbon"><div><h2>Understanding Different Minds</h2><p>Seven short videos about how learning can feel and what can help.</p></div><a href="/videos" class="btn btn-primary">Watch our videos</a></div></section>
 <section class="section white"><div class="container"><h2>Getting started</h2><div class="grid g2 routes">
-<div><h3>For schools and local authorities</h3><p>We offer 12 to 18 hours of support a week, with a consistent tutor, weekly progress reports and regular reviews.</p><a class="read" target="_blank" rel="noopener" href="/referrals">How to make a referral →</a></div>
-<div><h3>For families</h3><p>Sessions can take place at home, in the community or online. A school or local council can make a referral for your child.</p><a class="read" target="_blank" rel="noopener" href="/families">What to expect →</a></div>
+<div><h3>For schools and local authorities</h3><p>We offer 12 to 18 hours of support a week, tailored to each young person’s needs. We share progress updates as agreed in the Placement Agreement.</p><a class="read" target="_blank" rel="noopener" href="/referrals">How to make a referral →</a></div>
+<div><h3>For families</h3><p>Sessions take place at home or in the community. A school or local council can make a referral for your child.</p><a class="read" target="_blank" rel="noopener" href="/families">What to expect →</a></div>
 </div>
 <div class="ask"><strong>Have a question?</strong> <a target="_blank" rel="noopener" href="/contact">Talk to us</a></div></div></section></div>''')
 
@@ -266,7 +266,7 @@ PAGES['what-we-offer'] = ('What we offer', 'Personalised education, mentoring an
 <span class="eyebrow">Practical details</span><h2>Sessions at a glance</h2>
 <table><tr><th scope="row" style="width:38%">Ages</th><td>6 to 25</td></tr><tr><th scope="row">Where</th><td>At home, in a library, a workshop or within the community.</td></tr>
 <tr><th scope="row">Hours</th><td>12 to 18 hours per week, depending on individual needs</td></tr><tr><th scope="row">Support</th><td>Our tutors adapt their approach to each young person’s needs, interests and abilities.</td></tr>
-<tr><th scope="row">Reporting</th><td>Weekly reports and formal reviews tailored to the young person. We review targets at agreed times or sooner if needs change.</td></tr></table></div>
+<tr><th scope="row">Reporting</th><td>We share progress updates as agreed in the Placement Agreement. We review targets at agreed times or sooner if the young person’s needs change.</td></tr></table></div>
 <div><span class="eyebrow">Two ways to commission</span><h2>EOTAS or school-commissioned.</h2>
 <div class="card outline"><h3>Education otherwise than in school (EOTAS)</h3><p>The local authority arranges provision under the young person's EHCP. We work directly with the council's SEND team, who remain responsible for the young person's education.</p></div>
 <div class="card outline mt24"><h3>School-commissioned</h3><p>A school places the young person with us part-time. They stay on the school roll and the school keeps responsibility for attendance and safeguarding, with us reporting to you the same day.</p></div></div></div></div></section>
@@ -448,7 +448,7 @@ if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     for slug, (title, desc, body) in PAGES.items():
         open(os.path.join(here, f'{slug}.html'), 'w').write(layout(slug, title, desc, body))
-    urls = [s for s in PAGES if s != '404']
+    urls = [s for s in PAGES if s != '404'] + ['videos']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{"/" if s=="index" else "/"+s}</loc></url>\n' for s in urls) + '</urlset>\n'
     open(os.path.join(here, 'sitemap.xml'), 'w').write(sm)
     print('built', len(PAGES), 'pages')
