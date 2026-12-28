@@ -68,6 +68,15 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+PARTNERS_STYLE = '''<style>
+.partners-body .narrow{max-width:760px}
+.partners-body p,.pathways li{line-height:1.7}
+.partners-body .pathways{margin:2.5rem 0;padding-top:2.5rem}
+.partners-body .pathways li{margin-top:1.4rem}
+.partners-body .pathways a{text-decoration:underline;text-underline-offset:3px}
+.partners-body .btn{white-space:normal;max-width:100%}
+</style>'''
+
 FAMILIES_STYLE = '''<style>
 main .grid.g4{grid-template-columns:1fr;max-width:780px;margin:auto;gap:0}
 main .g4>div{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px;padding:32px 0}
@@ -111,7 +120,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -125,7 +134,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -276,24 +285,33 @@ PAGES['accessibility'] = ('Accessibility', 'Accessibility statement for the EsSE
 PAGES['partners'] = ('Educational Partners &amp; Course Providers',
     'Explore distance learning courses from Open Study College.',
     f'''<section class="page-hero partners-hero">{bubbles('sm')}<div class="container">
-<span class="eyebrow">Distance learning</span>
-<h1>Educational Partners &amp; Course Providers</h1>
+<span class="eyebrow">Our educational partner</span>
+<h1>Learning with Open Study College</h1>
 </div></section>
 <section class="section white partners-body" aria-label="Open Study College"><div class="container narrow prose">
 <img src="/assets/img/open-study-college.jpg" alt="Open Study College" width="1536" height="172">
-<p>Open Study College is a distance learning course provider that has helped over 150,000 learners globally take the next step towards achieving their ambitions, born from a genuine passion to improve the lives of others through education.</p>
-<p>Offering more than 700 courses ranging from accounting and IT through to beauty therapy and childcare, all our qualifications are independently accredited by established awarding organisations.</p>
-<p>Whether you are seeking a career change, looking to learn a new skill, or dreaming of going to university, your learning journey has no end at Open Study College.</p>
+<p>At esSENDtial, we start with what each young person enjoys and what they want to achieve. For some, that might mean working towards a GCSE. For others, it might mean learning practical skills for a job.</p>
+<p>Our partner, Open Study College, has supported <strong>over 150,000 learners</strong>. It offers <strong>more than 700 distance learning courses</strong> in subjects including accounting, IT, beauty therapy and childcare.</p>
+<p>Open Study College can send you printed course materials or give you access to them online.</p>
+<p>Our esSENDtial tutors will work through the materials with you at your pace. They’ll explain each topic and help you practise the skills you need to complete your course or earn your qualification.</p>
 <section class="pathways" aria-labelledby="pathways">
-<h2 id="pathways">Educational Pathways</h2>
-<p>Open Study College offers the courses below. The relevant awarding bodies issue the qualifications. esSENDtial does not award them.</p>
+<h2 id="pathways">What can I study?</h2>
+<p>Here are some of the options available through Open Study College.</p>
 <ul>
-<li><strong>Pearson Edexcel Functional Skills</strong> in <a href="https://www.openstudycollege.com/courses/functional-skills-english-level-2">English</a> and <a href="https://www.openstudycollege.com/courses/functional-skills-maths-level-2">Maths</a> at Level 2</li>
+<li><strong>Pearson Edexcel Functional Skills</strong> in <a href="https://www.openstudycollege.com/collections/functional-skills">English and Maths</a></li>
 <li><strong>GCSEs and A Levels</strong></li>
 <li><strong><a href="https://www.openstudycollege.com/collections/ncfe-cache">NCFE CACHE qualifications</a></strong> in childcare, education, and health and social care</li>
 <li><strong>Vocational qualifications</strong> that develop practical skills for work</li>
-<li><strong>Flexible online learning and examination options</strong><br>Study at your own pace. Exam arrangements vary by course. GCSE and A Level exams generally take place in person at an approved centre. <a href="https://www.openstudycollege.com/how-it-works">Check study and exam options</a>.</li>
 </ul>
+</section>
+<section class="pathways">
+<h2>How do exams work?</h2>
+<p>Exam arrangements depend on the course. For GCSEs and A Levels, you usually sit your exams in person at an approved exam centre.</p>
+<p><a href="https://www.openstudycollege.com/how-it-works">Check study and exam options with Open Study College</a></p>
+</section>
+<section class="pathways">
+<h2>Who awards the qualification?</h2>
+<p>Open Study College provides the course. The awarding body for that course issues the qualification. esSENDtial does not award qualifications.</p>
 </section>
 <a class="btn btn-primary" href="https://www.openstudycollege.com/">Visit Open Study College</a>
 </div></section>''')
