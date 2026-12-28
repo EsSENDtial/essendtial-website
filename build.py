@@ -68,6 +68,18 @@ HOME_STYLE = '''<style>
 [hidden]{display:none!important}
 </style>'''
 
+COMPLAINTS_STYLE = '''<style>
+main .prose{line-height:1.65}
+main .note h2,main .prose h3{margin:0 0 14px;line-height:1.35;font-size:clamp(20px,3vw,24px)}
+main .note:first-child{margin-top:0}
+main .note p:last-child{margin-bottom:0}
+main .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+main .note,main .card{padding:clamp(20px,4vw,32px)}
+main a{overflow-wrap:anywhere;text-underline-offset:4px}
+main .direct{font-weight:bold;line-height:1.9}
+main .btn{text-align:center}
+</style>'''
+
 POLICIES_STYLE = '''<style>
 main .page-hero h1{max-width:22ch;text-wrap:balance}
 main .narrow{max-width:820px}
@@ -174,7 +186,7 @@ def layout(slug, title, desc, body):
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 {'<link rel="stylesheet" href="/assets/css/home-refresh-20261225.css">' + HOME_STYLE if slug == 'index' else ABOUT_HEAD if slug == 'about' else ''}
-{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else POLICIES_STYLE if slug == 'policies' else ''}</head>
+{OFFER_STYLE if slug == 'what-we-offer' else FAMILIES_STYLE if slug == 'families' else PARTNERS_STYLE if slug == 'partners' else CAREERS_STYLE if slug == 'careers' else CONTACT_STYLE if slug == 'contact' else REFERRALS_STYLE if slug == 'referrals' else POLICIES_STYLE if slug == 'policies' else COMPLAINTS_STYLE if slug == 'complaints' else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -188,7 +200,7 @@ def layout(slug, title, desc, body):
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies') else ' across Buckinghamshire'}.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community{'' if slug in ('what-we-offer', 'families', 'partners', 'careers', 'contact', 'referrals', 'policies', 'complaints') else ' across Buckinghamshire'}.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="/contact">Contact us</a></li></ul></div>
@@ -332,14 +344,28 @@ PAGES['policies'] = ('Policies', 'EsSENDtial policies and privacy notices for fa
 <div class="note note-info formats"><h2>Need a different format?</h2><p>Please <a href="/contact">contact us</a> if you need a policy in easy read, large print or another format.</p></div>
 <h2 class="mt40">For schools and local authorities</h2><p>You can request our full set of policies, insurance certificates and written confirmation of staff checks at any time.</p></div></section>''')
 # ---------------- COMPLAINTS ----------------
-PAGES['complaints'] = ('Complaints', 'How to make a complaint to EsSENDtial and what happens next.', hero('Complaints', 'Tell us if something is not right.', 'Complaining is free, you can do it in any way that suits you, and nobody will lose support because of it.') + f'''
+PAGES['complaints'] = ('Complaints', 'How to make a complaint to EsSENDtial and what happens next.', hero('Complaints', 'Tell us if something is not right.', 'You can make a complaint for free in a way that works for you. No one will lose support because you raised a concern.') + f'''
 <section class="section white"><div class="container narrow prose">
-<div class="note note-danger"><h3>Worried about a young person's safety?</h3><p>Do not wait for a complaints process. Call our DSL on <a href="tel:07711572525">{DSL[1]}</a>, or 999 in an emergency.</p></div>
-<h2>How to complain</h2><p>Contact Diana Fonseca, Deputy Director, on <a href="tel:07711572525">{DSL[1]}</a> or <a href="mailto:{DSL[2]}">{DSL[2]}</a>, or tell any member of staff. We can help you put your complaint into words, provide easy-read information or arrange an interpreter.</p>
-<table><tr><th>Stage</th><th>What happens</th><th>Timescale</th></tr><tr><td>Stage 1</td><td>We acknowledge your complaint and try to sort it out quickly</td><td>Acknowledge in 3 working days; aim to resolve in 10</td></tr>
-<tr><td>Stage 2</td><td>Formal investigation by someone not involved</td><td>Written response within 20 working days</td></tr>
-<tr><td>Stage 3</td><td>Independent review by Dominic Taylor, our independent person (<a href="tel:07921073430">07921 073430</a>)</td><td>Ask within 10 working days; response within 20</td></tr></table>
-<p class="mt24">You can also complain to your child's school or to Buckinghamshire Council. Read the full <a href="/assets/docs/esd-13-complaints-policy.pdf">complaints policy (PDF)</a>.</p></div></section>''')
+<div class="note note-danger"><h2>Worried about a young person’s safety?</h2>
+<p><strong>In an emergency, call 999.</strong> Don’t wait for the complaints process.</p>
+<p>Call Diana Fonseca, our safeguarding lead, on <a href="tel:07711572525">{DSL[1][:5]} {DSL[1][5:]}</a> or Gary Rivera, her deputy for safeguarding, on <a href="tel:07946354737">{DDSL[1]}</a>. You can also contact children’s social care or the police directly.</p></div>
+<h2>How to make a complaint</h2>
+<p>Speak to any member of our team or contact Diana Fonseca, Deputy Director.</p>
+<p class="direct"><a href="tel:07711572525">{DSL[1][:5]} {DSL[1][5:]}</a><br><a href="mailto:{DSL[2]}">{DSL[2]}</a></p>
+<p>You can also write to us or ask someone to speak for you. We can write down what you tell us, provide easy-read information or arrange an interpreter.</p>
+<p>Please tell us within <strong>three months</strong> of the problem or of finding out about it. We accept later complaints if there’s a good reason.</p>
+<div class="note note-info"><h3>What if my complaint is about a director?</h3>
+<p>If it’s about Diana Fonseca, contact Gary Rivera, Managing Director, on <a href="tel:07946354737">{DDSL[1]}</a>.</p>
+<p>If it’s about Gary Rivera, we pass it to Dominic Taylor, our independent reviewer. You can also contact the school or local authority that arranged the support.</p></div>
+<h2>What happens next?</h2>
+<div class="steps">
+<div class="card outline"><h3>1. We try to resolve the problem</h3><p>We acknowledge your complaint within <strong>3 working days</strong> and tell you who is handling it. We aim to resolve it within <strong>10 working days</strong>.</p><p>Serious complaints and those we can’t resolve quickly go straight to stage 2.</p></div>
+<div class="card outline"><h3>2. Formal investigation</h3><p>Someone who wasn’t involved investigates your complaint. We aim to send you a written response within <strong>20 working days</strong> of starting stage 2.</p><p>If we need longer, we’ll explain why, give you a new date and update you at least every 10 working days.</p></div>
+<div class="card outline"><h3>3. Independent review</h3><p>If you’re unhappy with the outcome, ask for a review within <strong>10 working days</strong> of receiving our stage 2 response. We accept later requests if there’s a good reason.</p><p>Dominic Taylor carries out the review. You can call him on <a href="tel:07921073430">07921 073430</a>. We aim to respond within <strong>20 working days</strong>.</p></div>
+</div>
+<h2>Who else can I contact?</h2>
+<p>You can also complain directly to the school or local authority that arranged the support.</p>
+<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/esd-13-complaints-policy.pdf">Read the complaints policy (PDF)</a></div></div></section>''')
 # ---------------- PRIVACY ----------------
 PAGES['privacy'] = ('Privacy', 'How the EsSENDtial website handles personal information. No cookies, no tracking.', hero('Privacy', 'Website privacy.', 'This page explains how this website handles information. Our full privacy notices explain how we use information about young people, families and staff.') + f'''
 <section class="section white"><div class="container narrow prose">

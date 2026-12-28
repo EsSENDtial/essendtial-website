@@ -14,7 +14,17 @@
 <link rel="preload" href="/assets/fonts/AtkinsonHyperlegible-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 
-</head>
+<style>
+main .prose{line-height:1.65}
+main .note h2,main .prose h3{margin:0 0 14px;line-height:1.35;font-size:clamp(20px,3vw,24px)}
+main .note:first-child{margin-top:0}
+main .note p:last-child{margin-bottom:0}
+main .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+main .note,main .card{padding:clamp(20px,4vw,32px)}
+main a{overflow-wrap:anywhere;text-underline-offset:4px}
+main .direct{font-weight:bold;line-height:1.9}
+main .btn{text-align:center}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="safeguard-strip"><div class="container"><span>Worried about a young person's safety? Call our safeguarding lead on <a href="tel:07711572525">07711572525</a>. In an emergency call <a href="tel:999">999</a>.</span><a href="/safeguarding">Safeguarding</a></div></div>
@@ -24,18 +34,32 @@
 <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about">About us</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">Families</a></li><li><a href="/partners">Partners</a></li><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/careers">Careers</a></li><li><a href="/contact">Contact</a></li><li><a class="btn btn-primary" href="/referrals">Make a referral</a></li></ul></nav>
 </div></header>
 <main id="main">
-<section class="page-hero"><div class="bubbles sm" aria-hidden="true"><span style="left:23.1%;top:17.9%;width:43.6%;height:43.6%;background:#FBB035"></span><span style="left:51.3%;top:7.7%;width:30.8%;height:30.8%;background:#E8188A"></span><span style="left:59.0%;top:33.3%;width:28.2%;height:28.2%;background:#9B3A97"></span><span style="left:38.5%;top:53.8%;width:25.6%;height:25.6%;background:#2F6DB5"></span><span style="left:17.9%;top:56.4%;width:12.8%;height:12.8%;background:#1CB0E6"></span><span style="left:10.3%;top:38.5%;width:14.1%;height:14.1%;background:#35BFB5"></span><span style="left:12.8%;top:17.9%;width:10.3%;height:10.3%;background:#7AC143"></span><span style="left:5.1%;top:28.2%;width:6.4%;height:6.4%;background:#F26A3D"></span><span style="left:38.5%;top:7.7%;width:7.7%;height:7.7%;background:#FFDE17"></span></div><div class="container"><span class="eyebrow">Complaints</span><h1>Tell us if something is not right.</h1><p class="lead">Complaining is free, you can do it in any way that suits you, and nobody will lose support because of it.</p></div></section>
+<section class="page-hero"><div class="bubbles sm" aria-hidden="true"><span style="left:23.1%;top:17.9%;width:43.6%;height:43.6%;background:#FBB035"></span><span style="left:51.3%;top:7.7%;width:30.8%;height:30.8%;background:#E8188A"></span><span style="left:59.0%;top:33.3%;width:28.2%;height:28.2%;background:#9B3A97"></span><span style="left:38.5%;top:53.8%;width:25.6%;height:25.6%;background:#2F6DB5"></span><span style="left:17.9%;top:56.4%;width:12.8%;height:12.8%;background:#1CB0E6"></span><span style="left:10.3%;top:38.5%;width:14.1%;height:14.1%;background:#35BFB5"></span><span style="left:12.8%;top:17.9%;width:10.3%;height:10.3%;background:#7AC143"></span><span style="left:5.1%;top:28.2%;width:6.4%;height:6.4%;background:#F26A3D"></span><span style="left:38.5%;top:7.7%;width:7.7%;height:7.7%;background:#FFDE17"></span></div><div class="container"><span class="eyebrow">Complaints</span><h1>Tell us if something is not right.</h1><p class="lead">You can make a complaint for free in a way that works for you. No one will lose support because you raised a concern.</p></div></section>
 <section class="section white"><div class="container narrow prose">
-<div class="note note-danger"><h3>Worried about a young person's safety?</h3><p>Do not wait for a complaints process. Call our DSL on <a href="tel:07711572525">07711572525</a>, or 999 in an emergency.</p></div>
-<h2>How to complain</h2><p>Contact Diana Fonseca, Deputy Director, on <a href="tel:07711572525">07711572525</a> or <a href="mailto:diana.fonseca@essendtial.co.uk">diana.fonseca@essendtial.co.uk</a>, or tell any member of staff. We can help you put your complaint into words, provide easy-read information or arrange an interpreter.</p>
-<table><tr><th>Stage</th><th>What happens</th><th>Timescale</th></tr><tr><td>Stage 1</td><td>We acknowledge your complaint and try to sort it out quickly</td><td>Acknowledge in 3 working days; aim to resolve in 10</td></tr>
-<tr><td>Stage 2</td><td>Formal investigation by someone not involved</td><td>Written response within 20 working days</td></tr>
-<tr><td>Stage 3</td><td>Independent review by Dominic Taylor, our independent person (<a href="tel:07921073430">07921 073430</a>)</td><td>Ask within 10 working days; response within 20</td></tr></table>
-<p class="mt24">You can also complain to your child's school or to Buckinghamshire Council. Read the full <a href="/assets/docs/esd-13-complaints-policy.pdf">complaints policy (PDF)</a>.</p></div></section>
+<div class="note note-danger"><h2>Worried about a young person’s safety?</h2>
+<p><strong>In an emergency, call 999.</strong> Don’t wait for the complaints process.</p>
+<p>Call Diana Fonseca, our safeguarding lead, on <a href="tel:07711572525">07711 572525</a> or Gary Rivera, her deputy for safeguarding, on <a href="tel:07946354737">07946 354737</a>. You can also contact children’s social care or the police directly.</p></div>
+<h2>How to make a complaint</h2>
+<p>Speak to any member of our team or contact Diana Fonseca, Deputy Director.</p>
+<p class="direct"><a href="tel:07711572525">07711 572525</a><br><a href="mailto:diana.fonseca@essendtial.co.uk">diana.fonseca@essendtial.co.uk</a></p>
+<p>You can also write to us or ask someone to speak for you. We can write down what you tell us, provide easy-read information or arrange an interpreter.</p>
+<p>Please tell us within <strong>three months</strong> of the problem or of finding out about it. We accept later complaints if there’s a good reason.</p>
+<div class="note note-info"><h3>What if my complaint is about a director?</h3>
+<p>If it’s about Diana Fonseca, contact Gary Rivera, Managing Director, on <a href="tel:07946354737">07946 354737</a>.</p>
+<p>If it’s about Gary Rivera, we pass it to Dominic Taylor, our independent reviewer. You can also contact the school or local authority that arranged the support.</p></div>
+<h2>What happens next?</h2>
+<div class="steps">
+<div class="card outline"><h3>1. We try to resolve the problem</h3><p>We acknowledge your complaint within <strong>3 working days</strong> and tell you who is handling it. We aim to resolve it within <strong>10 working days</strong>.</p><p>Serious complaints and those we can’t resolve quickly go straight to stage 2.</p></div>
+<div class="card outline"><h3>2. Formal investigation</h3><p>Someone who wasn’t involved investigates your complaint. We aim to send you a written response within <strong>20 working days</strong> of starting stage 2.</p><p>If we need longer, we’ll explain why, give you a new date and update you at least every 10 working days.</p></div>
+<div class="card outline"><h3>3. Independent review</h3><p>If you’re unhappy with the outcome, ask for a review within <strong>10 working days</strong> of receiving our stage 2 response. We accept later requests if there’s a good reason.</p><p>Dominic Taylor carries out the review. You can call him on <a href="tel:07921073430">07921 073430</a>. We aim to respond within <strong>20 working days</strong>.</p></div>
+</div>
+<h2>Who else can I contact?</h2>
+<p>You can also complain directly to the school or local authority that arranged the support.</p>
+<div class="btn-row"><a class="btn btn-primary" href="/assets/docs/esd-13-complaints-policy.pdf">Read the complaints policy (PDF)</a></div></div></section>
 </main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community across Buckinghamshire.</p></div>
+<div><img src="/assets/img/logo.png" alt="EsSENDtial Alternative Provision" width="220" height="68" style="width:220px"><p class="mt24">Personalised education and mentoring for young people aged 6 to 25 with special educational needs and disabilities, at home and in the community.</p></div>
 <div><h2>Work with us</h2><ul><li><a href="/referrals">Make a referral</a></li><li><a href="/what-we-offer">What we offer</a></li><li><a href="/families">For families</a></li><li><a href="/careers">Careers</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/safeguarding">Safeguarding</a></li><li><a href="/policies">Policies</a></li><li><a href="/complaints">Complaints</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:hello@essendtial.co.uk">hello@essendtial.co.uk</a></li><li><a href="tel:07946354737">07946 354737</a></li><li><a href="/contact">Contact us</a></li></ul></div>
